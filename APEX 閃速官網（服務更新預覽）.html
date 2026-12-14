@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX 閃速｜店家網站與點餐系統</title>
+<meta name="claude:search" content="APEX 閃速的官方網站：為小吃店、餐廳與批發商做店家網頁、掃碼點餐、點餐叫號月租、線上候位、叫貨後台，也代管社群、Google 商家、LINE 官方帳號和外送平台，並代辦收款、出單機和電子發票。分成首頁、服務、方案價格、示範體驗、合作流程與聯絡幾個分頁，價格含稅寫清楚，附可以用手機掃 QR code 實際操作的點餐與候位示範。深色科技感設計，橘色光軌，像跑車發表會或 SaaS 產品頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 跑車發表會的自信，但說老闆聽得懂的話；數字講清楚，不喊口號
+   IDEA 一台調校好的賽車：網頁、點餐、叫號、後台都是零件，分頁像儀表板上的檔位
+   PICTURE 首屏橘色光軌與傾斜的接單後台；示範頁是三張真的能掃的 QR 立牌
+   COLOUR 碳黑 #0A0B0D、石墨 #131519、木瓜橘 #FF6B1A；點餐 App 內是店家的亮色暖白
+   TYPE Noto Sans TC 900 搭 Archivo 寬體英數；LAYOUT 1240 寬、Bento 格線、手機單欄、分頁籤可橫滑 */
+:root{color-scheme:dark;--bg:#0A0B0D;--s1:#121418;--ln:#ffffff14;--ln2:#ffffff24;--tx:#F3F1EC;--mu:#9BA1AA;--or:#FF6B1A;--or2:#FF9A5C;--ok:#5BD08A;--glow:0 0 0 1px #FF6B1A55,0 20px 60px -20px #FF6B1A80}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,50px)}
+.en{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:125%;font-variant-numeric:tabular-nums}
+.band{padding:clamp(48px,6vw,96px) max(5vw,18px);position:relative}.wrap{max-width:1240px;margin:0 auto;position:relative}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--or2);margin:0 0 16px;padding:6px 14px 6px 10px;border:1px solid #FF6B1A40;border-radius:999px;background:#FF6B1A12}.kick i{width:16px;height:6px;background:var(--or);transform:skewX(-24deg)}
+.lede{color:var(--mu);font-size:18px;max-width:58ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn.or{background:linear-gradient(180deg,#FF8233,#FF6B1A);color:#140800;box-shadow:0 10px 30px -8px #FF6B1A99,inset 0 1px 0 #ffffff55}.btn.or:hover{transform:translateY(-2px)}
+.btn.gh{background:#ffffff0a;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln2)}.btn.gh:hover{background:#ffffff14}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.panel{background:linear-gradient(180deg,#171A1F,#101215);border:1px solid var(--ln);border-radius:20px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0d}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}.band>.wrap{z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(80px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff1c 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask:radial-gradient(70% 60% at 70% 30%,#000,transparent);mask:radial-gradient(70% 60% at 70% 30%,#000,transparent)}
+.speed{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(-12deg,transparent 0 46px,#FF6B1A0d 46px 47px,transparent 47px 120px,#ffffff08 120px 121px);-webkit-mask:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
+.view{display:none}.view.on{display:block;animation:vin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#ffffff12;color:#C9CDD3;vertical-align:3px}
+.tag.o{background:#FF6B1A26;color:#FFB37F}.tag.g{background:#5BD08A1f;color:#7FE0A6}
+.small{font-size:14px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== 導覽列與分頁籤 ===== */
+nav{position:sticky;top:0;z-index:50;background:#0A0B0Dd9;backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--ln)}
+nav .bar{display:flex;align-items:center;gap:18px;min-height:66px;padding:0 max(5vw,18px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tx)}
+.mk{flex:none;display:block;filter:drop-shadow(0 0 8px #FF6B1A88)}
+.logo b{font:900 22px Archivo,sans-serif;font-stretch:125%;letter-spacing:.03em}.logo small{font-size:13px;color:var(--mu);font-weight:700;letter-spacing:.08em}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs a{color:#C9CDD3;text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:10px;white-space:nowrap;position:relative}
+.tabs a:hover{color:#fff;background:#ffffff0d}
+.tabs a.on{color:#fff;background:#FF6B1A1f}.tabs a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--or);box-shadow:0 0 10px var(--or)}
+nav .bar .btn{min-height:42px;padding:0 18px;font-size:15px}
+.tabs2{display:none}
+@media(max-width:980px){.bar .tabs{display:none}nav .bar .btn{margin-left:auto}
+ .tabs2{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,14px) 10px;margin:0}.tabs2::-webkit-scrollbar{display:none}.tabs2 a{flex:none}}
+@media(max-width:420px){.logo small{display:none}}
+
+/* ===== 首頁首屏 ===== */
+.hero{min-height:calc(100svh - 66px);padding:70px max(5vw,18px) 70px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#trail{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 55%,#FF6B1A26,transparent 70%),linear-gradient(#ffffff06 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/64px 100%;-webkit-mask:radial-gradient(80% 70% at 50% 40%,#000,transparent);mask:radial-gradient(80% 70% at 50% 40%,#000,transparent);pointer-events:none}
+.hero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(50% 62% at 22% 50%,#0A0B0Dea 30%,#0A0B0D80 60%,transparent 85%)}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center;z-index:2;width:100%}
+.hero h1{font-size:clamp(40px,5vw,70px);line-height:1.08}@media(min-width:560px){.hero h1 .l1{white-space:nowrap}}
+.hero h1 .ln{display:block;background:linear-gradient(90deg,#fff 30%,#FFB37F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--ln)}
+.spec div{padding:18px 16px 0 0}.spec b{display:block;font:800 clamp(24px,2.4vw,32px)/1 Archivo,sans-serif;font-stretch:125%}.spec b em{font-style:normal;color:var(--or)}.spec span{font-size:14px;color:var(--mu)}
+.rig{position:relative;height:min(560px,62vw);perspective:1600px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(8deg) rotateZ(1deg)}
+.dash{position:absolute;left:0;top:6%;width:92%;border-radius:14px;background:#0F1114;border:1px solid var(--ln2);box-shadow:0 60px 120px -40px #000,0 0 80px -30px #FF6B1A66;overflow:hidden;font-size:12px}
+.wb{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln);background:#14171B}.wb i{width:9px;height:9px;border-radius:50%;background:#3A3E45}.wb span{margin-left:12px;flex:1;max-width:260px;background:#0B0C0E;border-radius:6px;padding:2px 10px;color:#6E747D;font:11px Archivo,sans-serif}
+.dg{display:grid;grid-template-columns:118px minmax(0,1fr)}
+.side{border-right:1px solid var(--ln);padding:12px 10px;display:grid;gap:4px;align-content:start;color:#8C929B}.side b{color:#fff;font-size:13px;margin-bottom:8px}
+.side span{padding:5px 8px;border-radius:6px}.side span.on{background:#FF6B1A1f;color:#FFB37F}
+.dmain{padding:14px;display:grid;gap:10px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi div{background:#16191D;border:1px solid var(--ln);border-radius:10px;padding:9px 10px;color:#8C929B}.kpi b{display:block;font:800 20px Archivo,sans-serif;color:#fff}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calls div{background:#16191D;border:1px solid var(--ln);border-radius:10px;padding:9px 10px;color:#8C929B}.calls b{display:block;font:800 26px Archivo,sans-serif;font-stretch:125%;color:#fff}.calls div:last-child b{color:var(--or)}
+.tb{border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.tb div{display:grid;grid-template-columns:.7fr 1.4fr .6fr .8fr;gap:6px;padding:7px 10px;border-top:1px solid var(--ln);color:#C9CDD3}.tb div:first-child{border:0;color:#6E747D;background:#14171B}
+.pill{justify-self:start;font-size:10px;font-weight:700;padding:1px 7px;border-radius:5px;white-space:nowrap}.p1{background:#FF6B1A26;color:#FFB37F}.p2{background:#5BD08A1f;color:#7FE0A6}.p3{background:#ffffff12;color:#9BA1AA}
+.mob{position:absolute;right:0;bottom:0;width:36%;min-width:170px;transform:translateZ(80px);background:#050506;border-radius:30px;padding:8px;box-shadow:0 50px 100px -30px #000,0 0 0 1px #2A2D33}
+.ms{background:#F7F5F0;color:#16181B;border-radius:23px;overflow:hidden;font-size:11px;text-align:center;padding:20px 12px}
+.ms small{color:#6E747D;display:block}.ms b{display:block;font:900 44px/1.1 Archivo,sans-serif;font-stretch:125%;color:#16181B;margin:6px 0}.ms span{display:inline-block;background:#FF6B1A;color:#140800;font-weight:900;padding:4px 12px;border-radius:8px}
+.toast{position:absolute;left:4%;bottom:6%;transform:translateZ(120px);width:236px;background:#1B1E23ee;backdrop-filter:blur(10px);border:1px solid var(--ln2);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;box-shadow:0 30px 60px -20px #000;animation:pop 5s ease-in-out infinite}
+.toast i{grid-row:span 2;width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;font:900 14px "Noto Sans TC";font-style:normal;color:#140800}
+.toast b{font-size:14px}.toast span{font-size:12px;color:var(--mu)}
+@keyframes pop{50%{translate:0 -10px}}
+.note{position:absolute;left:0;bottom:-30px;margin:0;font-size:12px;color:#6E747D}
+@media(max-width:980px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}.rig{height:min(500px,92vw);margin-top:10px}.tilt{transform:rotateY(-8deg) rotateX(6deg)}}
+@media(max-width:560px){.dg{grid-template-columns:minmax(0,1fr)}.side{display:none}.tb div{grid-template-columns:.7fr 1.4fr .9fr}.tb div>:nth-child(3){display:none}.mob{width:44%;min-width:0}.toast{width:196px;left:0}.kpi div:nth-child(3){display:none}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 共用卡片格 ===== */
+.go4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.goc{padding:26px;text-decoration:none;color:var(--tx);display:flex;flex-direction:column;gap:6px;min-height:210px;transition:border-color .3s,transform .3s}
+.goc:hover{border-color:#FF6B1A66;transform:translateY(-4px)}
+.goc small{font:800 13px Archivo,sans-serif;font-stretch:125%;color:var(--or2)}.goc h3{font-size:22px}.goc p{margin:0;color:var(--mu);font-size:15px}.goc span{margin-top:auto;font-weight:700;color:var(--or2)}
+.loss{margin-top:14px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;background:radial-gradient(70% 140% at 100% 50%,#FF6B1A2e,transparent 60%),linear-gradient(180deg,#16191E,#111317)}
+.loss p{margin:0;color:#C9CDD3;font-size:17px}.loss b{color:#fff}.loss .big{text-align:right}.loss .big span{display:block;font-size:14px;color:var(--mu)}.loss .big strong{font:800 clamp(38px,5vw,64px)/1 Archivo,sans-serif;font-stretch:115%;color:var(--or);text-shadow:0 0 40px #FF6B1A66;white-space:nowrap}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pc{padding:24px}.pc .n{font:800 13px Archivo,sans-serif;font-stretch:125%;color:var(--or2)}.pc h3{font-size:20px;margin:10px 0 6px}.pc p{margin:0;color:var(--mu);font-size:15px}
+.tease{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 30px;align-items:center;padding:24px 28px}
+.tease .qrb{width:120px;background:#fff;border-radius:14px;padding:8px}.tease .qrb svg{display:block;width:100%;height:auto}
+.tease h3{font-size:24px}.tease p{margin:6px 0 0;color:var(--mu)}
+@media(max-width:980px){.go4,.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.tease{grid-template-columns:auto minmax(0,1fr)}.tease .btn{grid-column:1/-1;justify-self:start}}
+@media(max-width:560px){.go4,.pg{grid-template-columns:minmax(0,1fr)}.loss{grid-template-columns:minmax(0,1fr)}.loss .big{text-align:left}.tease{grid-template-columns:minmax(0,1fr)}.tease .qrb{width:140px}}
+
+/* ===== 服務 ===== */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:44px}
+.bx{padding:26px;display:flex;flex-direction:column;gap:6px;min-height:260px}
+.bx.a{grid-column:span 4}.bx.b,.bx.c,.bx.d,.bx.e,.bx.g,.bx.h{grid-column:span 2}.bx.f{grid-column:span 6;min-height:0}
+.bx small{font-weight:700;color:var(--or2);font-size:13px}.bx h3{font-size:23px}.bx p{margin:0;color:var(--mu);font-size:15px;max-width:46ch}
+.bx .vis{margin-top:auto;padding-top:20px}
+.bx .try{margin-top:12px;align-self:flex-start;color:var(--or2);font-weight:700;text-decoration:none}.bx .try:hover{color:#fff}
+.site{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:12px;background:#0E1013}
+.site .im{border-radius:8px;min-height:110px;background:radial-gradient(60% 60% at 40% 45%,#FFB37F,#FF6B1A 50%,#7A2E00);position:relative}
+.site .im::after{content:"晨光早午餐";position:absolute;left:12px;bottom:10px;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 10px #0008}
+.site .tx{display:grid;gap:7px;align-content:center}.site .tx i{height:8px;border-radius:4px;background:#ffffff14}.site .tx i:nth-child(1){width:70%;background:#ffffff30;height:12px}.site .tx i:nth-child(4){width:50%;height:26px;border-radius:8px;background:var(--or);margin-top:6px}
+.lanes{display:grid;gap:7px}.lanes div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;font:700 12px Archivo,sans-serif;color:var(--mu)}.lanes i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--or),#FF6B1A33)}
+.f-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.f-row span{font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--ln2);background:#ffffff08}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:50px}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:31px;height:2px;background:linear-gradient(90deg,var(--or),#FF6B1A22)}
+.st{position:relative;padding-top:74px}
+.st i{position:absolute;top:0;left:0;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#16191E;border:1px solid #FF6B1A66;color:var(--or);box-shadow:0 0 30px -6px #FF6B1A88;font:800 20px Archivo,sans-serif;font-style:normal}
+.st b{display:block;font-size:19px;margin-bottom:6px}.st span{color:var(--mu);font-size:15px}
+.day{display:grid;gap:0;margin-top:40px;border-left:2px solid #FF6B1A55;padding-left:0}
+.day div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 0 16px 24px;position:relative}
+.day div::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or)}
+.day b{font:800 20px Archivo,"Noto Sans TC",sans-serif;font-stretch:115%;white-space:nowrap}.day span{color:#C9CDD3}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px}
+.tc{padding:26px}.tc h3{font-size:20px;margin-bottom:12px}.tc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.tc li{display:flex;gap:10px;color:#D9DCE0}.tc li::before{content:"";flex:none;width:12px;height:5px;margin-top:11px;background:var(--or);transform:skewX(-24deg)}
+.tc.mute li::before{background:#5C626B}
+.adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.av{padding:24px}.av b{display:block;font-size:18px;margin-bottom:6px}.av p{margin:0;color:var(--mu);font-size:15px}
+@media(max-width:980px){.bx.a,.bx.f{grid-column:span 6}.bx.b,.bx.c,.bx.d,.bx.e,.bx.g,.bx.h{grid-column:span 3}.adv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.track{grid-template-columns:minmax(0,1fr);gap:24px}.track::before{left:31px;right:auto;top:0;bottom:0;width:2px;height:auto}.st{padding:0 0 0 88px;min-height:64px}.two-col{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bento,.adv{grid-template-columns:minmax(0,1fr)}.bx.a,.bx.b,.bx.c,.bx.d,.bx.e,.bx.f,.bx.g,.bx.h{grid-column:auto;min-height:0}.site{grid-template-columns:minmax(0,1fr)}.day div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* ===== 價格 ===== */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.pl{padding:30px 26px;display:flex;flex-direction:column}
+.pl.hot{border-color:#FF6B1A88;box-shadow:var(--glow);background:radial-gradient(120% 60% at 50% 0%,#FF6B1A22,transparent 60%),linear-gradient(180deg,#1A1D22,#121418)}
+.pl .tg{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffffff10;color:#C9CDD3}.pl.hot .tg{background:var(--or);color:#140800}
+.pl h3{font-size:22px;margin:14px 0 4px}.pl .for{color:var(--mu);font-size:14px;margin:0}
+.pr{margin:20px 0 4px;display:flex;align-items:baseline;gap:6px}.pr small{font:700 15px Archivo,sans-serif;color:var(--mu)}.pr b{font:800 clamp(36px,3.4vw,48px)/1 Archivo,sans-serif;font-stretch:110%}
+.mo{color:var(--mu);font-size:15px;padding-bottom:20px;border-bottom:1px solid var(--ln);margin:0}.mo b{color:var(--tx)}
+.pl ul{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:9px;font-size:15px;color:#D9DCE0}
+.pl li{display:flex;gap:10px;align-items:baseline}.pl li::before{content:"";flex:none;width:12px;height:5px;background:var(--or);transform:skewX(-24deg) translateY(-3px)}
+.pl .btn{margin-top:auto}
+.care .tbl td.r{white-space:normal;min-width:7.5em}.care{display:grid;gap:22px;margin-top:24px}.care h4{margin:0 0 4px;font-size:20px}.care .cn{color:var(--mu);font-size:15px;margin:8px 0 0}
+.inc{margin-top:14px;padding:16px 22px;border-radius:14px;border:1px dashed var(--ln2);color:#C9CDD3;font-size:15px}.inc b{color:var(--or2)}
+.sub{margin-top:64px}.sub h3{font-size:clamp(22px,2.4vw,30px)}.sub>p{color:var(--mu);margin:8px 0 0;max-width:62ch}
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.tbl th,.tbl td{padding:13px 14px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.tbl th{color:var(--mu);font-weight:700;font-size:14px}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.tbl td.c,.tbl th.c{text-align:center}
+.tbl .y{color:#7FE0A6;font-weight:700}.tbl .x{color:#5C626B}
+.tbl tr.em td{font-weight:700;color:#fff}
+.tblw{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:#101215}
+.tblw .tbl{margin:0}.tblw .tbl tr:last-child td{border-bottom:0}
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.buy .panel{padding:24px 26px}.buy h4{margin:0 0 12px;font-size:18px}
+.kv{display:grid;gap:8px}.kv div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--ln);padding-bottom:8px}.kv div:last-child{border:0}.kv span{color:#C9CDD3}.kv b{white-space:nowrap;font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:110%}
+.honest{margin-top:14px;padding:16px 22px;border-radius:14px;background:#FF6B1A10;border:1px solid #FF6B1A33;color:#E8D9CE;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--ln2);background:#ffffff08}
+@media(max-width:960px){.plans,.buy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tbl{font-size:14px}.tbl th,.tbl td{padding:11px 10px}.hide-s{display:none}}
+
+/* ===== 示範 ===== */
+.qrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.qc{padding:26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.qc .stand{background:#fff;color:#16181B;border-radius:18px;padding:18px 18px 14px;width:min(100%,260px);box-shadow:0 30px 60px -24px #000c}
+.qc .stand .sh{font:900 18px "Noto Sans TC",sans-serif;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #E2DED5}
+.qc .stand svg{display:block;width:100%;height:auto}
+.qc .stand .say{font:900 22px/1.2 "Noto Sans TC",sans-serif;color:#B04A00;margin:10px 0 4px}
+.qc .stand .br{font:800 11px Archivo,sans-serif;font-stretch:125%;color:#8A8E95}
+.qc h3{font-size:21px;margin:22px 0 6px}.qc p{margin:0 0 18px;color:var(--mu);font-size:15px}
+.qc .btn{margin-top:auto}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.how div{padding:20px 22px}.how b{display:block;font-size:17px;margin-bottom:4px}.how p{margin:0;color:var(--mu);font-size:15px}
+.url{margin-top:22px;font-size:13px;color:#6E747D;overflow-wrap:anywhere}
+@media(max-width:960px){.qrs,.how{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 流程、問答、聯絡 ===== */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;padding:22px;border-radius:18px;background:#121418;border:1px solid var(--ln)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:800 32px/1 Archivo,sans-serif;font-stretch:125%;color:transparent;-webkit-text-stroke:1px #FF6B1A;margin-bottom:14px}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mu);font-size:15px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);margin-top:80px}
+.qa details{border-bottom:1px solid var(--ln)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;font-size:17px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:11px;height:11px;margin-top:7px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(45deg);transition:transform .25s}
+.qa details[open] summary::after{transform:rotate(225deg)}
+.qa p{margin:0 0 18px;color:var(--mu)}
+.ctab{border-radius:28px;padding:clamp(26px,5vw,60px);background:radial-gradient(80% 120% at 100% 0%,#FF8A3D,#FF6B1A 40%,#B84400);color:#140800;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}
+.ctab::before{content:"";position:absolute;right:-6%;top:-30%;width:40%;height:180%;background:#140800;opacity:.1;transform:skewX(-16deg)}
+.ctab>*{position:relative;z-index:1}
+.ctab .kick{color:#140800;border-color:#14080033;background:#14080010}.ctab .kick i{background:#140800}
+.ctab .tel{display:block;font:800 clamp(38px,5vw,66px)/1 Archivo,sans-serif;font-stretch:115%;color:#140800;text-decoration:none;margin:24px 0 10px;white-space:nowrap}
+.ctab p{margin:0;font-weight:500}
+form{background:#0F1114;color:var(--tx);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:0 40px 80px -30px #3a1200}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#C9CDD3}
+input,select,textarea{font:16px "Noto Sans TC",sans-serif;color:var(--tx);background:#16191E;border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input::placeholder,textarea::placeholder{color:#6E747D}textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#msg{display:none;background:#FF6B1A14;border:1px solid #FF6B1A44;border-radius:12px;padding:14px 16px;font-size:15px;white-space:pre-wrap}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:minmax(0,1fr)}.ctab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps,.two{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--ln);padding:36px max(5vw,18px) 46px;color:var(--mu);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:26px}
+footer h4{margin:0 0 10px;color:var(--tx);font-size:14px}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}footer a{color:var(--mu);text-decoration:none}footer a:hover{color:#fff}
+footer .bt{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 點餐與候位示範 App（店家的亮色畫面） ===== */
+body.app{background:#fff;color:#16181B;color-scheme:light}
+body.app nav,body.app footer,body.app .view{display:none}
+.appv{display:none}.appv.on{display:block}
+.ap{--ink:#16181B;--mu2:#5B6068;--ln3:#E2DED5;--card:#fff;--soft:#FFEBDC;--bo:#B04A00;max-width:520px;margin:0 auto;min-height:100svh;background:#F7F5F0;color:var(--ink);position:relative;box-shadow:0 0 0 1px #0000000d;padding-bottom:110px}
+.ap button{font:inherit;color:inherit;cursor:pointer}
+.ap button:focus-visible,.ap input:focus-visible,.ap select:focus-visible,.ap textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.demo-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#16181B;color:#F3F1EC;font-size:13px}
+.demo-bar .mk{width:20px;height:14px}.demo-bar b{font:900 14px Archivo,sans-serif;font-stretch:125%}
+.demo-bar span{color:#9BA1AA}.demo-bar a{margin-left:auto;color:#FFB37F;text-decoration:none;font-weight:700;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 12px;background:#16181B}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{min-height:40px;border:0;border-radius:10px;background:#ffffff10;color:#C9CDD3;font-weight:700;font-size:14px}
+.seg button.on{background:var(--or);color:#140800}
+.shop{padding:20px 16px 14px;background:linear-gradient(135deg,#FF8A3D,#FF6B1A 60%,#E25500);color:#140800}
+.shop h1{font-size:26px;line-height:1.2}.shop p{margin:4px 0 0;font-size:14px;font-weight:500}
+.shop .mode{display:inline-block;margin-top:10px;background:#140800;color:#fff;font-weight:900;padding:3px 12px;border-radius:8px;font-size:14px}
+.cats{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;background:#F7F5F0;border-bottom:1px solid var(--ln3)}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln3);background:#fff;font-weight:700;font-size:14px}
+.cats button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mn{padding:0 14px}
+.mn h2{font-size:15px;color:var(--bo);margin:18px 0 6px;font-weight:900}
+.it{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln3)}
+.it .ph{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font:900 22px "Noto Sans TC";color:#ffffffe6}
+.it b{display:block;font-size:17px}.it small{display:block;color:var(--mu2);font-size:13px;line-height:1.4}.it em{font:700 15px Archivo,sans-serif;font-style:normal}
+.it .hot{display:inline-block;font-size:11px;font-weight:700;color:var(--bo);background:var(--soft);padding:0 7px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.it.out{opacity:.45}.it.out .ph{filter:grayscale(1)}
+.qy{display:flex;align-items:center;gap:4px}
+.qy button{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;font-size:20px;line-height:1;padding:0}
+.qy button.add{background:var(--ink);color:#fff}
+.qy output{min-width:22px;text-align:center;font-weight:900;color:var(--bo)}
+.soldtag{font-size:13px;font-weight:700;color:var(--mu2);white-space:nowrap}
+.cartbar{position:fixed;left:50%;bottom:0;translate:-50% 0;width:min(100%,520px);padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid var(--ln3);display:flex;align-items:center;gap:12px;z-index:20}
+.cartbar .sum{flex:1;font-size:13px;color:var(--mu2);line-height:1.3}.cartbar .sum b{display:block;font:800 22px Archivo,sans-serif;color:var(--ink)}
+.bigbtn{min-height:52px;border:0;border-radius:12px;background:var(--or);color:#140800;font-weight:900;font-size:17px;padding:0 24px}
+.bigbtn:disabled{opacity:.35;cursor:default}
+.bigbtn.dk{background:var(--ink);color:#fff}.bigbtn.ln{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sheet{padding:16px}
+.sheet h2{font-size:22px;margin:4px 0 12px}
+.box{background:#fff;border:1px solid var(--ln3);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.box h3{font-size:15px;margin:0 0 10px}
+.li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln3)}.li:last-child{border:0}.li span{flex:1}.li em{font:700 15px Archivo,sans-serif;font-style:normal;white-space:nowrap}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opt button{min-height:44px;border-radius:10px;border:1.5px solid var(--ln3);background:#fff;font-weight:700;font-size:14px}
+.opt button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.ap textarea{width:100%;border:1.5px solid var(--ln3);border-radius:10px;padding:10px;font:16px "Noto Sans TC",sans-serif;background:#F7F5F0;color:var(--ink);resize:none;min-height:64px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:18px;padding-top:6px}.tot b{font:800 26px Archivo,sans-serif}
+.hint{font-size:13px;color:var(--mu2);margin:6px 0 0}
+.row2{display:flex;gap:10px;margin-top:6px}.row2 .bigbtn{flex:1}
+.ticket{margin:16px;background:#fff;border-radius:22px;border:1px solid var(--ln3);overflow:hidden;text-align:center}
+.ticket .top{padding:22px 16px 18px;background:#16181B;color:#fff}
+.ticket .top small{color:#9BA1AA;font-size:14px}.ticket .no{display:block;font:900 72px/1 Archivo,sans-serif;font-stretch:125%;margin:8px 0 2px;color:#FF8A3D}
+.ticket .bars{display:flex;justify-content:center;gap:2px;height:46px;margin:14px auto 0;max-width:240px;background:#fff;padding:6px 10px;border-radius:8px}.ticket .bars i{background:#16181B;display:block}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:18px 16px 6px}
+.prog div{font-size:13px;font-weight:700;color:var(--mu2);display:grid;gap:6px;justify-items:center}
+.prog div i{width:100%;height:6px;border-radius:3px;background:var(--ln3)}
+.prog div.done i{background:var(--ok)}.prog div.now i{background:var(--or);animation:bl 1.2s ease-in-out infinite}.prog div.now,.prog div.done{color:var(--ink)}
+@keyframes bl{50%{opacity:.4}}
+.stmsg{padding:10px 18px 18px;font-size:18px;font-weight:900}.stmsg small{display:block;font-size:14px;color:var(--mu2);font-weight:500;margin-top:4px}
+.ticket .its{text-align:left;padding:4px 18px 16px;border-top:1px dashed var(--ln3)}
+.called{animation:flash 1s 3}@keyframes flash{50%{background:#FFEBDC}}
+.ord{background:#fff;border:1px solid var(--ln3);border-radius:16px;padding:14px;margin-bottom:10px}
+.ord .hd{display:flex;align-items:center;gap:10px}.ord .hd b{font:900 26px Archivo,sans-serif;font-stretch:125%}.ord .hd span{color:var(--mu2);font-size:13px}.ord .hd em{margin-left:auto;font:800 18px Archivo,sans-serif;font-style:normal}
+.ord p{margin:6px 0 10px;font-size:14px;color:#33363B}
+.ord .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ord .act .bigbtn{min-height:44px;font-size:15px;padding:0 16px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}.b1{background:#FFEBDC;color:var(--bo)}.b2{background:#E4F6EB;color:#1E7A45}.b3{background:#EEF0F3;color:#5B6068}.b4{background:#16181B;color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kp div{background:#fff;border:1px solid var(--ln3);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mu2)}.kp b{display:block;font:800 22px Archivo,sans-serif;color:var(--ink)}
+.look{display:flex;gap:8px;margin-bottom:12px}.look input{flex:1;background:#fff;color:var(--ink);border:1.5px solid var(--ln3);border-radius:12px;min-height:46px}
+.sold{display:flex;flex-wrap:wrap;gap:6px}.sold button{min-height:38px;border-radius:999px;border:1.5px solid var(--ln3);background:#fff;padding:0 12px;font-size:14px;font-weight:700}.sold button.x{background:#EEF0F3;text-decoration:line-through;color:var(--mu2)}
+.board{background:#0F1114;color:#fff;min-height:calc(100svh - 110px);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start}
+.board h2{font-size:18px;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#ffffff10}.board .rd h2{background:var(--or);color:#140800}
+.board .nums{display:grid;gap:8px}.board .nums b{display:block;font:900 40px/1.2 Archivo,sans-serif;font-stretch:125%;padding:6px 12px;border-radius:12px;background:#16191E}
+.board .rd .nums b{color:#FF8A3D;background:#FF6B1A1a}
+.board .nums b.new{animation:glow 1s 4}@keyframes glow{50%{background:#FF6B1A;color:#140800}}
+.board .empty{color:#6E747D;font-size:15px}
+.board .opt2{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14px;color:#9BA1AA}
+.board .opt2 button{min-height:40px;border-radius:10px;border:1px solid #ffffff30;background:transparent;color:#fff;padding:0 14px;font-weight:700}
+.empty2{padding:30px 10px;text-align:center;color:var(--mu2)}
+.wq{margin:16px}
+.wq .big{text-align:center;padding:22px 16px;background:#16181B;color:#fff;border-radius:22px}
+.wq .big small{color:#9BA1AA}.wq .big b{display:block;font:900 64px/1.1 Archivo,sans-serif;font-stretch:125%;color:#FF8A3D}
+.wq .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.wq .stat div{background:#fff;border:1px solid var(--ln3);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--mu2)}.wq .stat b{display:block;font:800 28px Archivo,sans-serif;color:var(--ink)}
+.toastx{position:fixed;left:50%;top:14px;translate:-50% -140%;z-index:60;background:#16181B;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 20px 40px -10px #0008;transition:translate .35s;max-width:90vw;text-align:center}
+.toastx.on{translate:-50% 0}
+.resetb{display:block;margin:20px auto 0;background:none;border:0;color:var(--mu2);text-decoration:underline;font-size:14px;min-height:40px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}.svc small{display:block;color:var(--or2);font-weight:700;font-size:14px;margin-bottom:8px}.svc .from{margin:16px 0 0;font-weight:700;color:#fff}.svc .cta p{color:#D9DCE0}.svc .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+ <div class="bar">
+  <a class="logo" href="#home" aria-label="APEX 閃速 首頁"><svg class="mk" width="29" height="20" viewBox="0 0 40 28" fill="none" aria-hidden="true"><path d="M2 26 L20 3 L38 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter"/><path d="M13 26 L20 17 L27 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter" opacity="0.55"/></svg><b>APEX</b><small>閃速數位</small></a>
+  <div class="tabs" id="tabs1"></div>
+  <a class="btn or" href="#contact">免費諮詢</a>
+ </div>
+ <div class="tabs tabs2" id="tabs2"></div>
+</nav>
+
+<main>
+<!-- ============ 首頁 ============ -->
+<section class="view" data-v="home">
+ <header class="hero">
+  <canvas id="trail" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+  <div class="wrap">
+   <div>
+    <p class="kick"><i></i>小吃店・餐廳・批發商的數位團隊</p>
+    <h1><span class="l1">讓客人找得到你，</span><span class="ln">也點得到你。</span></h1>
+    <p class="lede">店家網頁、掃碼點餐、叫號取餐、線上候位、批發叫貨後台。用你現在的手機就能接單，不抽成、不綁約、不用懂電腦。</p>
+    <div class="cta"><a class="btn or" href="#demo">掃碼試玩點餐 <span aria-hidden="true">→</span></a><a class="btn gh" href="#pricing">看方案價格</a></div>
+    <div class="spec">
+     <div><b class="en">0<em>%</em></b><span>訂單抽成</span></div>
+     <div><b class="en">7<em>天</em></b><span>最快上線</span></div>
+     <div><b class="en">1<em>天</em></b><span>小修改完成</span></div>
+    </div>
+   </div>
+   <div class="rig" aria-hidden="true">
+    <div class="tilt">
+     <div class="dash">
+      <div class="wb"><i></i><i></i><i></i><span>admin.yourshop.tw/counter</span></div>
+      <div class="dg">
+       <div class="side"><b>櫃台後台</b><span class="on">今日訂單</span><span>叫號螢幕</span><span>候位名單</span><span>今日售完</span><span>營業統計</span></div>
+       <div class="dmain">
+        <div class="kpi"><div>今日訂單<b>86</b></div><div>營業額<b>$9,840</b></div><div>候位<b>3 組</b></div></div>
+        <div class="calls"><div>製作中<b>A024</b></div><div>請取餐<b>A023</b></div></div>
+        <div class="tb"><div><span>號碼</span><span>品項</span><span>方式</span><span>狀態</span></div>
+         <div><span>A025</span><span>滷肉飯 ×2、貢丸湯</span><span>外帶</span><span class="pill p1">待付款</span></div>
+         <div><span>A024</span><span>擔仔麵、燙青菜</span><span>5 桌</span><span class="pill p2">製作中</span></div>
+         <div><span>A023</span><span>雞肉飯 ×3</span><span>外帶</span><span class="pill p3">已叫號</span></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mob"><div class="ms"><small>你的取餐號碼</small><b>A023</b><span>請取餐</span></div></div>
+     <div class="toast"><i>新</i><b>新訂單・A025</b><span>滷肉飯 ×2、貢丸湯・$100</span></div>
+    </div>
+    <p class="note">畫面為示意，店名與數字皆為範例</p>
+   </div>
+  </div>
+ </header>
+ <div class="band"><div class="fx" aria-hidden="true"><div class="speed"></div></div><div class="wrap">
+  <p class="kick"><i></i>想先看哪一部分？</p><h2>一個分頁講一件事</h2>
+  <div class="go4" id="go4"></div>
+  <div class="panel tease">
+   <div class="qrb"><svg role="img" aria-label="QR code：外帶點餐示範" shape-rendering="crispEdges" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#16181b" d="M2 2.5h7m7 0h2m2 0h2m1 0h3m2 0h7m-33 1h1m5 0h1m3 0h3m2 0h2m4 0h1m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h5m1 0h1m2 0h6m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h2m8 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h7m4 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h1m2 0h1m2 0h2m1 0h2m-22 1h1m2 0h1m1 0h2m1 0h2m3 0h3m4 0h6m1 0h1m-28 1h2m1 0h1m3 0h1m3 0h1m4 0h2m2 0h2m2 0h4m3 0h1m-32 1h2m1 0h4m5 0h1m6 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m-31 1h1m1 0h1m4 0h2m3 0h1m5 0h2m2 0h2m2 0h2m2 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m1 0h3m2 0h3m3 0h2m1 0h3m2 0h1m-29 1h1m2 0h1m2 0h3m2 0h2m1 0h3m1 0h2m3 0h3m1 0h1m1 0h3m-33 1h1m1 0h2m2 0h2m3 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h5m1 0h1m-32 1h1m3 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m4 0h1m-30 1h1m3 0h1m5 0h1m4 0h1m1 0h1m1 0h2m3 0h1m1 0h4m-32 1h1m3 0h2m1 0h2m1 0h1m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m1 0h1m-27 1h2m1 0h2m2 0h3m1 0h1m2 0h1m8 0h1m3 0h3m-32 1h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h2m2 0h3m1 0h3m3 0h1m-32 1h1m1 0h3m1 0h2m1 0h3m2 0h3m4 0h1m1 0h1m1 0h1m1 0h2m2 0h1m-31 1h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h1m2 0h2m7 0h4m-33 1h3m1 0h1m1 0h2m2 0h1m2 0h2m3 0h2m4 0h5m3 0h1m-32 1h1m1 0h2m4 0h2m2 0h1m4 0h1m1 0h5m4 0h1m1 0h1m-32 1h1m1 0h2m1 0h2m1 0h1m2 0h2m3 0h2m2 0h2m1 0h8m-23 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m-30 1h7m2 0h1m1 0h4m1 0h2m2 0h3m1 0h1m1 0h1m1 0h4m-32 1h1m5 0h1m1 0h3m1 0h7m1 0h2m2 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1m1 0h2m-30 1h1m1 0h3m1 0h1m4 0h4m2 0h2m1 0h1m1 0h2m4 0h1m3 0h1m-33 1h1m5 0h1m3 0h6m1 0h5m1 0h2m-25 1h7m1 0h1m1 0h1m2 0h2m6 0h2m1 0h1m3 0h2m1 0h1"/></svg></div>
+   <div><h3>拿出手機，現在就掃</h3><p>這是真的能用的點餐示範：點菜、送出、拿到取餐號碼，再打開店家後台收款、叫號。</p></div>
+   <a class="btn or" href="#demo">到示範體驗 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="pg" id="pains"></div>
+  <div class="panel loss"><p><b>算給你看：</b>尖峰每天漏接 5 通電話 × 客單價 NT$120 × 一個月開 26 天</p><div class="big"><span>每個月少賺</span><strong class="en">NT$15,600</strong></div></div>
+ </div></div>
+</section>
+
+<!-- ============ 服務 ============ -->
+<section class="view" data-v="services">
+ <div class="band"><div class="fx" aria-hidden="true"><div class="dots"></div><div class="orb" style="width:620px;height:620px;right:-200px;top:-120px;background:#FF6B1A;opacity:.16"></div></div><div class="wrap">
+  <p class="kick"><i></i>服務內容</p><h2>從被找到、點餐、叫號到出貨，<br>整條路線一次打通</h2><p class="lede">每一家都照你店的招牌、菜單和顏色量身做，不是大家都長一樣的模板。開店之後，社群、Google、LINE、外送和收款也可以交給我們顧。標「可試玩」的，到示範體驗分頁就能用手機操作。</p>
+  <div class="bento">
+   <article class="panel bx a"><small>店家網頁</small><h3>客人上網一搜就找到你</h3><p>照片菜單、價錢、營業時間、地圖和 LINE 一鍵聯絡，手機看最順。</p>
+    <div class="vis"><div class="site" aria-hidden="true"><div class="im"></div><div class="tx"><i></i><i></i><i></i><i></i></div></div></div></article>
+   <article class="panel bx b"><small>掃碼點餐<span class="tag g">可試玩</span></small><h3>每桌一張 QR 桌貼</h3><p>客人自己點、自己寫備註，不用寫單、不怕聽錯。</p><a class="try" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#table-5" target="_blank" rel="noopener">打開第 5 桌點餐 →</a></article>
+   <article class="panel bx c"><small>外帶預訂自取<span class="tag g">可試玩</span></small><h3>先點好，到店直接拿</h3><p>客人選取餐時間，送出後拿到取餐號碼。</p><a class="try" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#customer" target="_blank" rel="noopener">打開外帶點餐 →</a></article>
+   <article class="panel bx d"><small>櫃台收款・叫號取餐<span class="tag g">可試玩</span></small><h3>報號碼付款，好了就叫號</h3><p>櫃台輸入號碼叫出訂單收款；做好按一下，叫號螢幕和客人手機一起更新。</p><a class="try" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#shop" target="_blank" rel="noopener">打開店家後台 →</a></article>
+   <article class="panel bx e"><small>線上候位<span class="tag g">可試玩</span></small><h3>排隊不用站在門口</h3><p>客人用手機抽號，看得到前面還有幾組，輪到了再回來。</p><a class="try" href="#waitlist">打開候位抽號 →</a></article>
+   <article class="panel bx g"><small>批發叫貨系統</small><h3>兩三百家的單也不亂</h3><p>線上叫貨單、密碼後台、採買統計、依店家分車、撿貨單列印。</p>
+    <div class="vis lanes" aria-hidden="true" id="lanes"></div></article>
+   <article class="panel bx h"><small>LINE 訂單小幫手<span class="tag">開發中</span></small><h3>群組訊息自動變訂單</h3><p>客人照樣在 LINE 叫貨，系統幫你整理、對品名、送進後台。</p></article>
+   <article class="panel bx f"><div class="f-row"><h3 style="font-size:20px;margin-right:8px">每月幫你顧店</h3><span>社群代管 FB＋IG</span><span>Google 商家代管</span><span>LINE 官方帳號</span><span>外送平台代管</span><span>收款・出單機・電子發票</span><span>菜色拍照・海報・QR 立牌</span><a class="try" href="#pricing" style="margin-left:auto">看價格 →</a></div></article>
+  </div>
+
+  <div class="sub" id="svcCare"><p class="kick"><i></i>每月幫你顧店</p><h3>店開好了，生意也幫你顧</h3><p>做好網站和點餐只是開始。社群、Google、LINE、外送、收款，哪一塊你忙不過來，就交給我們。全部按月付，每個月給你一份成效報告。</p></div>
+  <div class="svc">
+   <article class="panel tc"><small>點餐叫號月租</small><h3>不做網站，也能掃碼點餐和叫號</h3><ul><li>客人掃碼點餐，外帶、內用都可以</li><li>取餐號碼、叫號螢幕、手機提醒</li><li>櫃台點餐收款、今日售完</li><li>每日報表，先免費試用 14 天</li></ul><p class="from">月租 NT$699 起</p></article>
+   <article class="panel tc"><small>社群代管 FB＋IG</small><h3>你顧店，我們幫你拍、寫、發</h3><ul><li>每月圖文和限時動態</li><li>圖文＋短影音方案，每月 4 支短影音</li><li>定期到店拍照</li><li>全包經營：回留言私訊、廣告代操作</li><li>每月成效報告</li></ul><p class="from">NT$3,900／月起</p></article>
+   <article class="panel tc"><small>Google 商家代管</small><h3>附近的人一搜就看到你</h3><ul><li>營業時間、菜單、照片保持最新</li><li>回覆評論，差評即時通知</li><li>定期發動態、補新照片</li><li>邀評桌卡，讓好評變多</li><li>不保證排名、不買評論</li></ul><p class="from">NT$1,500／月起</p></article>
+   <article class="panel tc"><small>LINE 官方帳號</small><h3>讓吃過的客人再回來</h3><ul><li>開好官方帳號、圖文選單、自動回覆</li><li>歡迎優惠券、集點卡</li><li>每月活動訊息、節日提醒</li><li>點餐型網站可加會員自動集點、生日禮</li></ul><p class="from">開店包 NT$3,500</p></article>
+   <article class="panel tc"><small>外送平台代管</small><h3>Uber Eats、foodpanda 交給我們</h3><ul><li>幫你上架：定價試算、套餐設計、照片文案</li><li>售完、休息時間幫你設定</li><li>每月活動、更新菜色</li><li>差評回覆代寫、月報</li></ul><p class="from">上架 NT$3,800 起，維護 NT$990／月起</p></article>
+   <article class="panel tc"><small>收款・出單機・電子發票</small><h3>收錢、出單、開發票一次弄好</h3><ul><li>信用卡、LINE Pay、街口等付款方式</li><li>用你的名義申請，錢直接進你的帳戶</li><li>出單機可以買斷，也可以租</li><li>代辦電子發票串接</li></ul><p class="from">開店收款組 NT$12,900</p></article>
+   <article class="panel tc"><small>菜色拍照・海報・QR 立牌</small><h3>讓菜看起來更好吃</h3><ul><li>到店拍 20 道菜</li><li>A3 菜單海報設計</li><li>QR Code 桌立牌 10 個</li><li>限時優惠、新品活動頁</li></ul><p class="from">菜色拍照 NT$3,500</p></article>
+   <article class="panel tc cta"><small>不知道選哪個？</small><h3>先聊聊，我們幫你看</h3><p>免費幫你看店裡最需要先做哪一塊，不用一次全買。</p><div class="ctas"><a class="btn or" href="#pricing">看全部價格 →</a><a class="btn gh" href="#contact">免費諮詢</a></div></article>
+  </div>
+
+  <div class="sub"><p class="kick"><i></i>運作方式</p><h3>一張單，四步跑完</h3><p>以外帶點餐為例。從客人點餐到你收完錢，全部在手機上完成。</p></div>
+  <div class="track" id="track"></div>
+
+  <div class="sub"><h3>一間小吃店的一天</h3><p>情境示意，讓你想像用起來的樣子。</p></div>
+  <div class="day" id="day"></div>
+
+  <div class="sub"><h3>已經有收銀機？不用換，一起用</h3><p>線上訂單顯示在老闆手機，不會自動進收銀機；客人結帳時，照原本方式在收銀機輸入就好。還沒有收銀機的話，收款、出單機和電子發票我們也能幫你辦好。</p></div>
+  <div class="two-col">
+   <div class="panel tc mute"><h3>繼續用原本的收銀機</h3><ul><li>結帳收銀</li><li>電子發票</li><li>刷卡付款</li></ul></div>
+   <div class="panel tc"><h3>這些交給我們</h3><ul><li>店家網頁、照片菜單</li><li>線上點餐、預訂自取、叫號取餐</li><li>每日銷售統計、今日售完</li><li>Google 地圖、LINE、QR 立牌</li></ul></div>
+  </div>
+
+  <div class="sub"><p class="kick"><i></i>進階功能</p><h3>店做大了，再往上加</h3><p>以下是規劃中的進階功能，會先在示範店做好、測試過才開放。有興趣可以先跟我們聊，依需求報價。</p></div>
+  <div class="adv" id="adv"></div>
+ </div></div>
+</section>
+
+<!-- ============ 方案價格 ============ -->
+<section class="view" data-v="pricing">
+ <div class="band"><div class="fx" aria-hidden="true"><div class="orb" style="width:800px;height:420px;left:50%;top:10%;translate:-50% 0;background:#FF6B1A;opacity:.12"></div></div><div class="wrap">
+  <div style="text-align:center"><p class="kick"><i></i>方案價格</p><h2>價格寫清楚，全部含稅、不抽成</h2><p class="lede" style="margin-inline:auto">先從基本型開始也可以，用得順再升級，只補建置費差價。網站和點餐月費按月付、隨時可停。</p></div>
+  <div class="plans" id="planGrid"></div>
+  <p class="inc"><b>全部含稅：</b>網站上的價格都已含稅。<b style="margin-left:8px">月費全包：</b>主機、資料庫、網址、資料備份、每月 2 次小修改、問題處理。按月付，隨時可停。<b style="margin-left:8px">隨時升級：</b>基本型升級點餐型，只補建置費差價 NT$8,200，月費改為 NT$1,500。</p>
+
+  <div class="sub"><h3>兩種方案差在哪</h3></div>
+  <div class="tblw scroll"><table class="tbl"><thead><tr><th>功能</th><th class="c">基本型</th><th class="c">點餐型</th></tr></thead><tbody id="cmp"></tbody></table></div>
+
+  <div class="sub"><p class="kick"><i></i>點餐叫號月租</p><h3>只要掃碼點餐和叫號？月租就好</h3><p>不收建置費，用標準樣式，上線快。要整個品牌網站選上面的點餐型；只要點餐、叫號、收款選月租。開通費 NT$1,990，先免費試用 14 天；前 30 家創始店家免開通費、價格鎖定 24 個月。</p></div>
+  <div class="plans" id="posGrid" style="margin-top:24px"></div>
+
+  <div class="sub"><p class="kick"><i></i>每月幫你顧店</p><h3>社群、Google、LINE、外送，交給我們</h3><p>按月付，每個月給你一份成效報告。APEX 網站客戶有優惠：社群月費 9 折、Google 每月折 NT$300、LINE 熟客回購免開通。</p></div>
+  <div class="care" id="care"></div>
+
+<div class="sub"><h3>加值服務，需要什麼單獨加</h3><p>一次性費用（會員集點 Pro 另加月費）；新功能、改版另外報價；LINE 訊息費由店家自付。</p></div>
+  <div class="tblw"><table class="tbl"><thead><tr><th>項目</th><th class="hide-s">內容</th><th class="r">價格</th></tr></thead><tbody id="addons"></tbody></table></div>
+
+  <div class="sub"><h3>收款、出單機、電子發票</h3><p>收款帳號用店家自己的名義申請，錢直接進店家帳戶。交易手續費由金流公司向店家收取（例如信用卡約 2.75%、LINE Pay 約 3%，未稅，依各家公告為準）。</p></div>
+  <div class="chips" id="paychips"></div>
+  <div class="tblw" style="margin-top:16px"><table class="tbl"><thead><tr><th>服務</th><th class="hide-s">內容</th><th class="r">價格</th></tr></thead><tbody id="pay"></tbody></table></div>
+
+  <div class="sub"><h3>想完全自己掌握？買斷方案</h3><p>買斷買的是自主權：網站和資料完全屬於你，不受月費合約約束，可以自己找人修改。上線後 1 個月免費保固。</p></div>
+  <div class="buy">
+   <div class="panel"><h4>一次付清</h4><div class="kv"><div><span>基本型買斷</span><b>NT$26,000</b></div><div><span>點餐型買斷</span><b>NT$51,000</b></div></div></div>
+   <div class="panel"><h4>買斷後由店家自付</h4><div class="kv"><div><span>網址（例如 yourshop.tw）</span><b>約 NT$800～1,000／年</b></div><div><span>主機＋資料庫</span><b>約 NT$800～1,600／月</b></div><div><span>請我們修改</span><b>每次 NT$800 起</b></div></div></div>
+  </div>
+  <p class="honest">老實說：只想省錢的話，月費方案通常比較划算，因為主機、資料庫、網址和維護都已經包含。買斷適合想自己掌控網站和資料的店家。</p>
+  <div class="cta" style="justify-content:center;margin-top:40px"><a class="btn or" href="#contact">免費估價 <span aria-hidden="true">→</span></a><a class="btn gh" href="#demo">先試玩示範</a></div>
+ </div></div>
+</section>
+
+<!-- ============ 示範體驗 ============ -->
+<section class="view" data-v="demo">
+ <div class="band"><div class="fx" aria-hidden="true"><div class="dots"></div><div class="orb" style="width:640px;height:640px;left:-200px;top:-100px;background:#FF6B1A;opacity:.14"></div></div><div class="wrap">
+  <p class="kick"><i></i>示範體驗</p><h2>用手機掃，真的能操作</h2><p class="lede">三張立牌就是店裡會放的樣子。掃了直接打開示範店「晨光早午餐」的點餐網站；店家後台另外打開，櫃台點餐、收款、廚房叫號都可以按。</p>
+  <div class="qrs">
+   <div class="panel qc"><div class="stand"><div class="sh">晨光早午餐</div><svg role="img" aria-label="QR code：外帶點餐示範" shape-rendering="crispEdges" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#16181b" d="M2 2.5h7m7 0h2m2 0h2m1 0h3m2 0h7m-33 1h1m5 0h1m3 0h3m2 0h2m4 0h1m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h5m1 0h1m2 0h6m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h2m8 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h7m4 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h1m2 0h1m2 0h2m1 0h2m-22 1h1m2 0h1m1 0h2m1 0h2m3 0h3m4 0h6m1 0h1m-28 1h2m1 0h1m3 0h1m3 0h1m4 0h2m2 0h2m2 0h4m3 0h1m-32 1h2m1 0h4m5 0h1m6 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m-31 1h1m1 0h1m4 0h2m3 0h1m5 0h2m2 0h2m2 0h2m2 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m1 0h3m2 0h3m3 0h2m1 0h3m2 0h1m-29 1h1m2 0h1m2 0h3m2 0h2m1 0h3m1 0h2m3 0h3m1 0h1m1 0h3m-33 1h1m1 0h2m2 0h2m3 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h5m1 0h1m-32 1h1m3 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m4 0h1m-30 1h1m3 0h1m5 0h1m4 0h1m1 0h1m1 0h2m3 0h1m1 0h4m-32 1h1m3 0h2m1 0h2m1 0h1m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m1 0h1m-27 1h2m1 0h2m2 0h3m1 0h1m2 0h1m8 0h1m3 0h3m-32 1h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h2m2 0h3m1 0h3m3 0h1m-32 1h1m1 0h3m1 0h2m1 0h3m2 0h3m4 0h1m1 0h1m1 0h1m1 0h2m2 0h1m-31 1h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h1m2 0h2m7 0h4m-33 1h3m1 0h1m1 0h2m2 0h1m2 0h2m3 0h2m4 0h5m3 0h1m-32 1h1m1 0h2m4 0h2m2 0h1m4 0h1m1 0h5m4 0h1m1 0h1m-32 1h1m1 0h2m1 0h2m1 0h1m2 0h2m3 0h2m2 0h2m1 0h8m-23 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m-30 1h7m2 0h1m1 0h4m1 0h2m2 0h3m1 0h1m1 0h1m1 0h4m-32 1h1m5 0h1m1 0h3m1 0h7m1 0h2m2 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1m1 0h2m-30 1h1m1 0h3m1 0h1m4 0h4m2 0h2m1 0h1m1 0h2m4 0h1m3 0h1m-33 1h1m5 0h1m3 0h6m1 0h5m1 0h2m-25 1h7m1 0h1m1 0h1m2 0h2m6 0h2m1 0h1m3 0h2m1 0h1"/></svg><div class="say">外帶掃我點餐</div><div class="br">POWERED BY APEX</div></div><h3>外帶・預訂自取</h3><p>選餐送出，拿到取餐編號和條碼，到櫃台報號碼或給店員掃碼付款。</p><a class="btn or" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#customer" target="_blank" rel="noopener">在這台裝置打開 →</a></div>
+   <div class="panel qc"><div class="stand"><div class="sh">晨光早午餐・第 5 桌</div><svg role="img" aria-label="QR code：第 5 桌點餐示範" shape-rendering="crispEdges" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#16181b" d="M2 2.5h7m3 0h3m1 0h1m2 0h2m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h3m2 0h2m2 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m4 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m8 0h1m1 0h5m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h3m4 0h1m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m7 0h3m-25 1h1m5 0h1m1 0h2m1 0h1m1 0h5m2 0h1m3 0h3m2 0h3m-29 1h3m1 0h2m2 0h1m2 0h2m1 0h3m2 0h2m4 0h3m1 0h1m-32 1h1m1 0h1m1 0h2m4 0h1m3 0h1m5 0h2m3 0h1m1 0h1m1 0h2m-32 1h1m4 0h1m3 0h1m4 0h2m2 0h2m6 0h6m-28 1h1m1 0h3m2 0h1m1 0h2m1 0h1m2 0h2m1 0h3m1 0h2m3 0h1m-32 1h3m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h6m1 0h3m1 0h1m1 0h2m-33 1h3m1 0h1m1 0h4m1 0h1m5 0h1m4 0h1m2 0h2m4 0h1m-31 1h1m1 0h3m2 0h1m3 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h4m1 0h1m-33 1h4m1 0h4m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h4m1 0h1m-32 1h1m1 0h1m1 0h1m1 0h2m2 0h4m1 0h1m1 0h3m2 0h1m2 0h1m2 0h4m-33 1h5m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h4m4 0h1m2 0h1m1 0h2m7 0h3m1 0h4m-32 1h1m1 0h1m1 0h3m10 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m3 0h3m1 0h2m1 0h1m1 0h2m2 0h7m-29 1h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m3 0h1m2 0h1m-32 1h1m3 0h1m2 0h1m2 0h4m5 0h1m2 0h2m1 0h3m1 0h3m-32 1h2m4 0h1m1 0h5m2 0h2m2 0h2m3 0h5m1 0h2m-24 1h3m2 0h1m1 0h1m1 0h5m2 0h1m3 0h1m1 0h1m-31 1h7m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h2m3 0h1m4 0h1m2 0h3m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h3m1 0h3m1 0h2m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m3 0h2m2 0h1m4 0h1m1 0h1m2 0h2m1 0h6m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m2 0h5m2 0h1m1 0h3m1 0h2m-33 1h1m5 0h1m2 0h2m2 0h2m1 0h1m2 0h2m1 0h1m4 0h4m-31 1h7m1 0h1m1 0h1m1 0h1m2 0h3m5 0h2m2 0h1m3 0h1"/></svg><div class="say">內用掃我點餐</div><div class="br">POWERED BY APEX</div></div><h3>內用掃碼點餐</h3><p>桌號自動帶入，客人坐著就能點，單子直接進櫃台。</p><a class="btn gh" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#table-5" target="_blank" rel="noopener">在這台裝置打開 →</a></div>
+   <div class="panel qc"><div class="stand"><div class="sh">晨光早午餐</div><svg role="img" aria-label="QR code" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#16181b" d="M2 2.5h7m1 0h2m1 0h3m1 0h4m2 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h4m1 0h1m1 0h5m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m7 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h2m5 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m1 0h1m2 0h2m2 0h1m-22 1h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h6m2 0h1m-26 1h3m1 0h2m3 0h1m1 0h1m4 0h1m1 0h1m3 0h3m-30 1h1m1 0h3m2 0h1m3 0h6m2 0h1m1 0h3m3 0h1m1 0h1m-32 1h3m4 0h2m2 0h1m1 0h1m3 0h1m1 0h1m1 0h5m5 0h2m-33 1h2m4 0h1m3 0h2m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h2m-32 1h4m6 0h1m1 0h2m3 0h1m2 0h3m2 0h2m2 0h1m-28 1h4m2 0h2m1 0h1m2 0h2m1 0h1m1 0h1m2 0h9m-31 1h1m1 0h3m3 0h1m2 0h2m1 0h3m1 0h4m2 0h2m1 0h1m-29 1h2m4 0h4m1 0h2m3 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h2m-31 1h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m3 0h4m-29 1h1m1 0h2m1 0h4m1 0h2m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-29 1h1m3 0h8m2 0h1m3 0h1m1 0h1m2 0h2m3 0h1m-30 1h1m1 0h1m1 0h1m2 0h2m1 0h4m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h2m-33 1h3m1 0h1m3 0h1m2 0h1m2 0h1m3 0h1m3 0h1m4 0h1m1 0h1m1 0h1m-28 1h1m1 0h2m5 0h1m1 0h3m2 0h5m3 0h2m1 0h1m-29 1h1m3 0h5m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m-33 1h2m1 0h1m1 0h3m1 0h3m2 0h1m2 0h1m1 0h10m1 0h2m-24 1h1m1 0h1m2 0h1m1 0h1m1 0h2m5 0h1m3 0h1m1 0h1m-31 1h7m1 0h2m1 0h7m2 0h2m2 0h1m1 0h1m1 0h2m-30 1h1m5 0h1m2 0h1m2 0h1m1 0h2m1 0h6m1 0h1m3 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h3m2 0h2m3 0h2m2 0h1m1 0h5m-31 1h1m1 0h3m1 0h1m5 0h2m1 0h1m4 0h3m1 0h1m1 0h4m-30 1h1m5 0h1m3 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m-27 1h7m1 0h2m1 0h1m2 0h1m1 0h2m2 0h2m2 0h3m3 0h1m1 0h1"/></svg><div class="say">候位掃我抽號</div><div class="br">POWERED BY APEX</div></div><h3>線上候位</h3><p>選人數抽號，看得到前面還有幾組，店家按叫號就通知。</p><a class="btn gh" href="#waitlist">在這台裝置打開 →</a></div>
+  </div>
+  <div class="sub"><h3>拿去店裡示範，這樣走最順</h3></div>
+  <div class="how">
+   <div class="panel"><b>1　老闆掃碼點一份</b><p>請老闆用自己的手機掃外帶立牌，點兩樣，選「到櫃台付款」送出，會拿到取餐編號和條碼。</p></div>
+   <div class="panel"><b>2　打開店家後台收款</b><p>同一支手機另開下面的「店家後台」，到「收款」輸入編號或按掃條碼，選現金、LINE Pay 或街口，按收款完成。</p></div>
+   <div class="panel"><b>3　廚房叫號</b><p>到「廚房叫號」按製作完成，叫號螢幕亮出號碼，還會模擬一則 LINE 通知；回到客人那頁，取餐單也變成「餐點好了」。</p></div>
+  </div>
+  <div class="cta" style="margin-top:20px"><a class="btn or" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#shop" target="_blank" rel="noopener">打開店家後台 →</a><a class="btn gh" href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#customer" target="_blank" rel="noopener">打開客人點餐 →</a></div>
+  <p class="small" style="margin-top:16px">示範的訂單只存在這支手機的瀏覽器裡，不會傳給任何人，也不會收錢。正式上線時，客人的單會即時送到老闆的手機或平板。</p>
+  <p class="url" id="urls"></p>
+ </div></div>
+</section>
+
+<!-- ============ 合作流程與常見問題 ============ -->
+<section class="view" data-v="process">
+ <div class="band"><div class="fx" aria-hidden="true"><div class="speed" style="opacity:.6"></div></div><div class="wrap">
+  <p class="kick"><i></i>合作流程</p><h2>八個步驟，每一步先講清楚</h2><p class="lede">修改次數、付款時間點都事先說好。基本型約 7～10 個工作天、點餐型約 14～21 個工作天上線。</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="faq">
+   <div><p class="kick"><i></i>常見問題</p><h2>老闆最常問的</h2><p class="lede">沒看到你的問題？直接打電話或傳 LINE 問我。</p><div class="cta"><a class="btn or" href="#contact">聯絡我們</a></div></div>
+   <div class="qa" id="faqs"></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ 聯絡 ============ -->
+<section class="view" data-v="contact">
+ <div class="band"><div class="wrap"><div class="ctab">
+  <div>
+   <p class="kick"><i></i>免費諮詢・免費估價</p>
+   <h2>準備好起跑了嗎？</h2>
+   <a class="tel" href="tel:0977158345">0977 158 345</a>
+   <p><b>呂亦宸</b>｜電話與 LINE 同號</p>
+   <p style="margin-top:8px">可以帶示範到店裡，你實際按看看再決定。</p>
+  </div>
+  <form id="f" novalidate>
+   <div class="two"><label for="nm">店名<input id="nm" placeholder="例：阿明小吃" autocomplete="organization"></label><label for="ph">聯絡電話<input id="ph" type="tel" placeholder="09xx xxx xxx" autocomplete="tel"></label></div>
+   <label for="tp">想做的服務<select id="tp"><option>基本型｜店家網頁</option><option>點餐型｜線上點餐、叫號取餐</option><option>線上候位</option><option>批發叫貨系統</option><option>點餐叫號月租</option><option>社群代管 FB＋IG</option><option>Google 商家代管</option><option>LINE 官方帳號</option><option>外送平台代管</option><option>收款、出單機、電子發票</option><option>宣傳加值服務</option><option>還不確定，想先聊聊</option></select></label>
+   <label for="nt">想說的話<textarea id="nt" placeholder="店的類型、現在怎麼接單、想解決什麼"></textarea></label>
+   <button class="btn or" type="submit">整理成 LINE 訊息 <span aria-hidden="true">→</span></button>
+   <div id="msg" role="status"></div>
+  </form>
+ </div></div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div><a class="logo" href="#home"><svg class="mk" width="29" height="20" viewBox="0 0 40 28" fill="none" aria-hidden="true"><path d="M2 26 L20 3 L38 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter"/><path d="M13 26 L20 17 L27 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter" opacity="0.55"/></svg><b>APEX</b><small>閃速數位</small></a><p style="margin:14px 0 0;max-width:40ch">為小吃店、餐廳與批發商打造網站、點餐、叫號和叫貨系統。</p></div>
+ <div><h4>分頁</h4><ul><li><a href="#services">服務內容</a></li><li><a href="#pricing">方案價格</a></li><li><a href="#demo">示範體驗</a></li><li><a href="#process">流程與問答</a></li></ul></div>
+ <div><h4>聯絡</h4><ul><li>呂亦宸</li><li>電話／LINE 0977 158 345</li><li><a href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#customer" target="_blank" rel="noopener">點餐示範</a></li><li><a href="https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#shop" target="_blank" rel="noopener">店家後台示範</a></li></ul></div>
+ <div class="bt"><span>© 2026 APEX 閃速</span><span>店家網頁・掃碼點餐・叫號取餐・線上候位・批發叫貨</span></div>
+</div></footer>
+
+<!-- ============ 點餐示範 App ============ -->
+<div class="appv" data-app="order">
+ <div class="demo-bar"><svg class="mk" width="29" height="20" viewBox="0 0 40 28" fill="none" aria-hidden="true"><path d="M2 26 L20 3 L38 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter"/><path d="M13 26 L20 17 L27 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter" opacity="0.55"/></svg><b>APEX</b><span>示範店，不會真的收錢</span><a href="#demo">← 回介紹</a></div>
+ <div id="brunchHost"></div>
+</div>
+
+<!-- ============ 候位示範 App ============ -->
+<div class="appv" data-app="waitlist"><div class="ap">
+ <div class="demo-bar"><svg class="mk" width="29" height="20" viewBox="0 0 40 28" fill="none" aria-hidden="true"><path d="M2 26 L20 3 L38 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter"/><path d="M13 26 L20 17 L27 26" stroke="#FF6B1A" stroke-width="5" stroke-linejoin="miter" opacity="0.55"/></svg><b>APEX</b><span>候位示範</span><a href="#demo">← 回介紹</a></div>
+ <div class="seg s2"><button data-w="cust" class="on">客人抽號</button><button data-w="shop">店家叫號</button></div>
+ <div class="shop"><h1>晨光早午餐</h1><p>線上候位・營業 06:30–14:00</p></div>
+ <div id="wCust"></div>
+ <div id="wShop" hidden></div>
+</div></div>
+
+<template id="brunchTpl"><style>
+:host{display:block;color-scheme:light;--bg:#ffffff;--ink:#1f1a14;--mute:#6b6157;--yolk2:#fff4cf;--line:#ece4d6;--card:#fffdf8;--green:#18864b;--lnbg:#e9f9ee;--lnbd:#bfe8cc;--yolk:#ffc21a;--red:#e3462c;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;min-height:100svh}
+*{box-sizing:border-box;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--yolk);color:#1f1a14;padding:14px max(16px,4vw) 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:clamp(22px,5vw,32px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.tag{font-size:13px;background:#1f1a14;color:var(--yolk);padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px;font-weight:700}
+.tbl{display:inline-block;font-size:14px;background:#fff;color:#1f1a14;padding:2px 10px;border-radius:8px;vertical-align:middle;margin-left:6px;font-weight:900}
+.reset{background:transparent;border:1.5px solid #1f1a14;border-radius:10px;padding:6px 12px;font-size:14px;min-height:40px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:1100px;margin:12px auto 0}
+nav button{border:0;background:rgba(255,255,255,.45);border-radius:14px 14px 0 0;padding:10px 4px;min-height:52px;font-weight:700;font-size:15px;line-height:1.2;position:relative}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.badge{position:absolute;top:6px;right:8px;background:var(--red);color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+main{max-width:1100px;margin:0 auto;padding:18px max(16px,4vw) 120px}
+.view{display:none}.view.on{display:block}
+h2{font-size:24px;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.grid2{display:grid;gap:20px}
+@media(min-width:720px){.grid2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.sticky{position:sticky;top:12px}}
+.menu{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.pic{width:56px;height:56px;border-radius:14px;background:var(--yolk2);display:grid;place-items:center}
+.pic svg{width:44px;height:44px}
+.item b{display:block;font-size:16px}
+.item .p{color:var(--mute);font-size:14px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:700;line-height:1}
+.qty button.add{background:var(--yolk);border-color:var(--yolk);color:#1f1a14}
+.qty span{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.cat{font-weight:700;font-size:14px;color:var(--mute);margin:10px 2px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-weight:900;font-size:22px}
+.total span:last-child{white-space:nowrap}
+.big{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:900;font-size:18px;margin-top:12px}
+.big.y{background:var(--yolk);color:#1f1a14}.big.r{background:var(--red);color:#fff}.big.g{background:#18864b;color:#fff}
+.big:disabled{opacity:.35;cursor:not-allowed}
+.empty{color:var(--mute);text-align:center;padding:18px 0;font-size:15px}
+.ticket{background:var(--card);border:2px solid var(--ink);border-radius:22px;overflow:hidden;max-width:440px;margin:0 auto}
+.ticket .head{background:var(--yolk);color:#1f1a14;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ticket .num{font-size:clamp(64px,20vw,96px);font-weight:900;letter-spacing:-.03em;line-height:1;text-align:center;padding:18px 0 6px;font-variant-numeric:tabular-nums}
+.ticket .how{text-align:center;color:var(--mute);font-size:14px;font-weight:700}
+.ticket .body{padding:0 18px 18px}
+.code{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin:10px 0;border:1px solid var(--line)}
+.code svg{width:104px;height:104px;flex:none;background:#fff;border-radius:8px;padding:6px}
+.code p{margin:0;font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 4px}
+.steps div{text-align:center;font-size:13px;color:var(--mute)}
+.steps i{display:block;height:8px;border-radius:99px;background:var(--line);margin-bottom:6px}
+.steps .on{color:var(--ink);font-weight:700}.steps .on i{background:var(--yolk)}
+.steps .hot i{background:var(--red)}.steps .hot{color:var(--red)}
+.state{text-align:center;font-weight:900;font-size:20px;margin:8px 0 0}
+.state.hot{color:var(--red);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.state.hot,.scan .beam{animation:none}}
+.mine{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.lookup{display:flex;gap:8px;flex-wrap:wrap}
+.lookup input{flex:1 1 140px;font:inherit;font-size:22px;font-weight:900;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase;min-height:54px}
+.lookup button{min-height:54px;border-radius:14px;border:0;padding:0 18px;font-weight:900;font-size:16px;background:var(--ink);color:var(--bg)}
+.lookup .scanbtn{background:var(--yolk);color:#1f1a14}
+.queue{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.qn{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:6px 14px;font-weight:900;font-size:20px;min-height:48px}
+.scan{position:relative;height:150px;border-radius:16px;background:#111;overflow:hidden;margin-top:12px;display:none}
+.scan.on{display:block}
+.scan .frame{position:absolute;inset:22px 30%;border:3px solid var(--yolk);border-radius:12px}
+.scan .beam{position:absolute;left:30%;right:30%;height:3px;background:var(--red);top:30px;animation:beam 1s linear infinite}
+.scan span{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+@keyframes beam{to{top:118px}}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.pay button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px}
+.pay button[aria-pressed=true]{border-color:var(--ink);background:var(--yolk);color:#1f1a14}
+.cash{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cash input{width:120px;font:inherit;font-size:18px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.change{font-weight:900;white-space:nowrap}
+.paid{display:inline-block;background:#18864b;color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px}
+.board{background:#15110c;color:#fff;border-radius:22px;padding:18px;text-align:center}
+.board .lab{color:var(--yolk);font-weight:700;font-size:16px}
+.board .now{font-size:clamp(80px,26vw,150px);font-weight:900;line-height:1;color:var(--yolk);letter-spacing:-.03em;margin:6px 0;font-variant-numeric:tabular-nums}
+.board .now.none{font-size:28px;color:#8f8579;padding:40px 0}
+.board .wait{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.board .wait span{background:#2a231a;border-radius:10px;padding:4px 12px;font-weight:900;font-size:22px}
+.board .making{color:#b6aa9b;font-size:15px;margin-top:12px}
+.kitchen{display:grid;gap:10px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.kcard .n{font-size:30px;font-weight:900}
+.kcard p{margin:0;font-size:14px;color:var(--mute)}
+.kcard button{min-height:48px;border-radius:12px;border:0;padding:0 14px;font-weight:900;background:var(--yolk);color:#1f1a14}
+.kcard button.out{background:var(--ink);color:var(--bg)}
+.line{background:var(--lnbg);border:1px solid var(--lnbd);border-radius:16px;padding:12px;margin-top:14px}
+.line b{color:#06c755}
+.bubble{background:var(--bg);border-radius:4px 14px 14px 14px;padding:8px 12px;margin-top:6px;font-size:15px;border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px));display:none;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.cartbar.on{display:flex}
+.cartbar button{min-height:48px;border-radius:12px;border:0;background:var(--yolk);color:#1f1a14;font-weight:900;padding:0 18px;font-size:16px}
+@media(min-width:720px){.cartbar.on{display:none}}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.on{opacity:1}
+</style>
+<header>
+  <div class="top">
+    <h1>晨光早午餐 <span class="tag">示範</span><span class="tbl" id="tblTag" hidden></span></h1>
+    <button class="reset" id="reset" type="button">重設示範</button>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-order" data-v="order">① 客人點餐<small>掃碼後的手機畫面</small><span class="badge" id="b-order" hidden></span></button>
+    <button role="tab" id="t-counter" data-v="counter">② 櫃台收款<small>報號或掃條碼</small><span class="badge" id="b-counter" hidden></span></button>
+    <button role="tab" id="t-pickup" data-v="pickup">③ 叫號取餐<small>廚房與叫號螢幕</small><span class="badge" id="b-pickup" hidden></span></button>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-order"><div id="orderArea"></div></section>
+  <section class="view" id="v-counter">
+    <h2>櫃台：叫出訂單、收款</h2>
+    <p class="sub">客人報取餐編號，或讓店員掃一下客人手機上的條碼。</p>
+    <div class="grid2">
+      <div>
+        <div class="lookup">
+          <input id="numIn" inputmode="text" autocomplete="off" placeholder="輸入編號，如 A004" aria-label="取餐編號">
+          <button id="findBtn" type="button">叫出訂單</button>
+          <button id="scanBtn" class="scanbtn" type="button">掃客人條碼</button>
+        </div>
+        <div class="scan" id="scan"><div class="frame"></div><div class="beam"></div><span>對準客人手機上的條碼…（模擬）</span></div>
+        <p class="cat">等待付款的編號（點一下也能叫出）</p>
+        <div class="queue" id="unpaidQ"></div>
+      </div>
+      <div class="panel sticky" id="counterOrder"></div>
+    </div>
+  </section>
+  <section class="view" id="v-pickup">
+    <h2>叫號取餐</h2>
+    <p class="sub">廚房做好按「製作完成」，叫號螢幕就會亮出號碼，客人手機也會跳「請取餐」。</p>
+    <div class="grid2">
+      <div>
+        <div class="board" aria-live="polite">
+          <div class="lab">現在叫號・請到櫃台取餐</div>
+          <div id="nowNum" class="now"></div>
+          <div class="wait" id="readyList"></div>
+          <div class="making" id="makingLine"></div>
+        </div>
+        <div class="line" id="lineBox" hidden>
+          <b>LINE 通知（模擬）</b>
+          <div class="bubble" id="lineMsg"></div>
+          <div class="note">示範畫面，沒有真的發送 LINE 訊息。</div>
+        </div>
+      </div>
+      <div>
+        <p class="cat" style="margin-top:0">廚房：製作中</p>
+        <div class="kitchen" id="kitchen"></div>
+        <p class="cat">已叫號，等客人來拿</p>
+        <div class="kitchen" id="readyCards"></div>
+      </div>
+    </div>
+  </section>
+  <p class="note">所有店名、餐點、價格與訂單都是示範資料。沒有真的收款，條碼也不是付款碼。</p>
+</main>
+<div class="cartbar" id="cartbar"><span id="cartbarTxt"></span><button id="cartbarBtn" type="button">看購物車</button></div>
+<div class="toast" id="toast" role="status"></div>
+</template>
+
+<div class="toastx" id="toastx" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US');
+let toastT=0;const toast=t=>{const e=$('#toastx');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 分頁 ---------- */
+const VIEWS=[['home','首頁'],['services','服務內容'],['pricing','方案價格'],['demo','示範體驗'],['process','流程與問答'],['contact','聯絡我們']];
+const tabHTML=VIEWS.map(v=>`<a href="#${v[0]}" data-t="${v[0]}">${v[1]}</a>`).join('');
+$('#tabs1').innerHTML=tabHTML;$('#tabs2').innerHTML=tabHTML;
+let heroOn=false;
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ const om=h.match(/^order(?:-t(\d{1,2}))?$/);
+ if(om||h==='waitlist'){
+  document.body.classList.add('app');
+  $$('.appv').forEach(a=>a.classList.toggle('on',a.dataset.app===(om?'order':'waitlist')));
+  if(om)openOrder(om[1]?+om[1]:0);else openWait();
+  heroOn=false;scrollTo(0,0);return}
+ document.body.classList.remove('app');$$('.appv').forEach(a=>a.classList.remove('on'));
+ const v=VIEWS.some(x=>x[0]===h)?h:'home';
+ $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ $$('[data-t]').forEach(a=>{a.classList.toggle('on',a.dataset.t===v);if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const t2=$('#tabs2 .on');if(t2)t2.scrollIntoView({inline:'center',block:'nearest'});
+ heroOn=v==='home';if(heroOn)startHero();
+ scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- 首頁光軌 ---------- */
+const cv=$('#trail'),cx=cv.getContext('2d');let W=0,H=0,S=[],heroT=3,last=0,looping=false;
+const L=[{n:16,sp:[380,620],w:[.5,1],a:.3,len:[160,260],amp:[0,18]},{n:9,sp:[720,1050],w:[1,1.8],a:.5,len:[280,440],amp:[10,34]},{n:3,sp:[1250,1700],w:[2,2.8],a:.78,len:[460,700],amp:[20,60],flare:1}];
+const R=(a,b)=>a+Math.random()*(b-a);
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function spawn(k,init,hero){const c=L[k],len=hero?R(900,1200):R(...c.len);const s={k,hero,sp:hero?R(2100,2500):R(...c.sp),w:hero?R(3.4,4.2):R(...c.w),a:hero?.9:c.a*R(.7,1),len,amp:hero?R(30,60):R(...c.amp),fr:R(.0016,.0042),ph:R(0,6.28),sl:-R(.14,.24),y0:R(H*.12,H*1.15),x:0,pts:[],flare:hero||c.flare};s.x=init?R(-len*.5,W):-R(40,W*.5);return s}
+const yAt=(s,x)=>s.y0+s.sl*x+s.amp*Math.sin(x*s.fr+s.ph);
+function reset(){size();S=[];L.forEach((c,k)=>{const n=Math.round(c.n*Math.min(1,W/1200)+(k?1:4));for(let i=0;i<n;i++)S.push(spawn(k,true))});for(let i=0;i<70;i++)step(1/60)}
+function col(t,a){let r,g,b;if(t<.55){const u=t/.55;r=150+105*u;g=30+70*u;b=20*u}else{const u=(t-.55)/.45;r=255;g=100+140*u;b=20+205*u}return`rgba(${r|0},${g|0},${b|0},${a})`}
+function step(dt){heroT-=dt;if(heroT<=0){S.push(spawn(2,false,true));heroT=R(6,9)}
+ for(let i=S.length-1;i>=0;i--){const s=S[i];s.x+=s.sp*dt;s.pts.push([s.x,yAt(s,s.x)]);while(s.pts.length>2&&s.x-s.pts[0][0]>s.len)s.pts.shift();
+  if(s.pts[0][0]>W+60||(s.pts[0][1]<-120&&s.x>0)){if(s.hero)S.splice(i,1);else S[i]=spawn(s.k,false)}}}
+function paint(){cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.lineCap='round';
+ for(const s of S){const p=s.pts,n=p.length;if(n<3)continue;const h=p[n-1],t0=p[0];
+  const g=cx.createLinearGradient(t0[0],t0[1],h[0],h[1]);g.addColorStop(0,'rgba(255,60,0,0)');g.addColorStop(1,`rgba(255,150,70,${s.a*.22})`);
+  cx.strokeStyle=g;cx.lineWidth=s.w*(s.hero?9:7);cx.beginPath();cx.moveTo(t0[0],t0[1]);for(let i=1;i<n;i+=2)cx.lineTo(p[i][0],p[i][1]);cx.stroke();
+  const st=Math.max(1,Math.floor(n/30));for(let i=st;i<n;i+=st){const t=i/(n-1);cx.strokeStyle=col(t,s.a*t);cx.lineWidth=s.w*(.12+.88*t*t);cx.beginPath();cx.moveTo(p[i-st][0],p[i-st][1]);cx.lineTo(p[i][0],p[i][1]);cx.stroke()}
+  const rr=s.w*(s.flare?(s.hero?22:14):7),rg=cx.createRadialGradient(h[0],h[1],0,h[0],h[1],rr);rg.addColorStop(0,`rgba(255,246,236,${s.a})`);rg.addColorStop(1,'rgba(255,90,20,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(h[0],h[1],rr,0,6.283);cx.fill()}
+ cx.globalCompositeOperation='source-over'}
+function loop(t){const dt=Math.min(.05,last?(t-last)/1000:1/60);last=t;if(heroOn){step(dt);paint();requestAnimationFrame(loop)}else{looping=false;last=0}}
+function startHero(){requestAnimationFrame(()=>{if(!W||cv.clientWidth!==W)reset();if(RM){paint();return}if(!looping){looping=true;requestAnimationFrame(loop)}})}
+const ro=new ResizeObserver(()=>{if(heroOn){reset();paint()}});ro.observe(cv);
+
+/* ---------- 網站內容 ---------- */
+$('#go4').innerHTML=[['01','服務內容','網頁、掃碼點餐、叫號、候位、叫貨後台，各做什麼一次看懂。','services'],['02','方案價格','網站、點餐叫號月租、社群和 Google 代管、LINE、外送、收款出單，含稅價格全寫出來。','pricing'],['03','示範體驗','掃 QR code 就能在手機上點餐、拿號碼、看叫號。','demo'],['04','流程與問答','從諮詢到上線八個步驟，加上老闆最常問的問題。','process']]
+ .map(g=>`<a class="panel goc" href="#${g[3]}"><small>${g[0]}</small><h3>${g[1]}</h3><p>${g[2]}</p><span>前往 →</span></a>`).join('');
+$('#pains').innerHTML=[['客人搜不到你','上網查不到菜單、價錢和營業時間，客人就去別家了。'],['尖峰電話接不完','一邊煮一邊接電話，容易聽錯、漏單。'],['客人排隊等太久','現場點、現場做，人一多客人就不想等。'],['外送平台抽成高','每一單都被抽一筆，生意越好被抽越多。']]
+ .map((p,i)=>`<div class="panel pc"><span class="n">0${i+1}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+$('#lanes').innerHTML=[[1,92],[2,74],[3,60],[4,84],[5,46]].map(l=>`<div><span>${l[0]} 車</span><i style="width:${l[1]}%"></i></div>`).join('');
+$('#track').innerHTML=[['客人掃碼點餐','看照片菜單點菜、寫備註，送出拿到取餐號碼'],['櫃台報號碼付款','櫃台輸入號碼叫出訂單，照原本方式收錢'],['手機接單製作','老闆手機看到新單，照順序做，不用接電話'],['叫號取餐','做好按一下，叫號螢幕和客人手機同時通知']]
+ .map((s,i)=>`<div class="st"><i>${i+1}</i><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+$('#day').innerHTML=[['11:00','上班族在公司掃 QR，先點好便當，選 12:10 取餐。'],['11:30','老闆手機跳出訂單，照順序先做，不用接電話。'],['12:10','客人到店報號碼付款拿餐，少排隊，也少掉流失的訂單。'],['打烊後','打開手機就看到今天賣了幾份、哪道菜最好賣。']]
+ .map(d=>`<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join('');
+$('#adv').innerHTML=[['訂位與候位整合','訂位和現場候位放在同一份名單，誰先到、誰在等一眼看清楚。'],['廚房出單螢幕','訂單直接顯示在廚房平板，做好一按就叫號。'],['AI 備料建議','依過去的營業額和星期幾，預估明天大概要準備多少。'],['AI 菜單推薦','依熱銷和搭配，在客人點餐時推薦加點的小菜或飲料。'],['LINE 叫號通知','叫號、候位到號時，用 LINE 通知客人。（老闆的新訂單通知和會員集點已經可以加購，見方案價格。）']]
+ .map(a=>`<div class="panel av"><b>${a[0]} <span class="tag">規劃中</span></b><p>${a[1]}</p></div>`).join('');
+$('#planGrid').innerHTML=[
+ {t:'入門',n:'基本型｜店家網頁',f:'小吃店、咖啡廳、剛開的店',p:'6,800',m:'800',l:['照片菜單、價錢','地址地圖、營業時間','LINE 一鍵聯絡','專屬 QR Code','手機版優先設計']},
+ {t:'最推薦',n:'點餐型｜線上點餐',f:'餐廳、便當店、外帶店',p:'15,000',m:'1,500',l:['基本型全部內容','預訂自取、外帶點餐','內用掃碼點餐','老闆手機接單、今日售完','每日銷售統計'],hot:1},
+ {t:'批發商',n:'叫貨系統',f:'蔬果、食材批發商',p:null,l:['線上叫貨單','密碼保護管理後台','採買統計、日曆查詢','依店家分車、撿貨單列印','依你的流程客製']}]
+ .map(p=>`<article class="panel pl ${p.hot?'hot':''}"><span class="tg">${p.t}</span><h3>${p.n}</h3><p class="for">適合：${p.f}</p>${p.p?`<p class="pr"><small>NT$</small><b class="en">${p.p}</b></p><p class="mo">建置費・月費 <b>NT$${p.m}</b></p>`:`<p class="pr"><b style="font-size:32px">依需求報價</b></p><p class="mo">先聊你的流程，再給正式報價</p>`}<ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'or':'gh'}" href="#contact">${p.p?'選這個方案':'預約需求訪談'}</a></article>`).join('');
+$('#posGrid').innerHTML=[
+ {t:'小店',n:'輕巧',f:'菜色少、一兩個人顧店',p:'699',m:'年繳 6,990',l:['掃碼點餐（外帶＋內用桌號）','取餐號碼、叫號螢幕、手機提醒','櫃台點餐收款、今日售完','菜單 40 項、2 台裝置','當日報表、每月修改 1 次']},
+ {t:'最推薦',n:'標準',f:'一般餐廳、便當店',p:'1,290',m:'年繳 12,900',hot:1,l:['輕巧全部內容','菜單不限、4 台裝置','預訂自取','月報、熱銷排行','每月修改 2 次']},
+ {t:'忙碌店',n:'專業',f:'尖峰單很多的店',p:'1,990',m:'年繳 19,900',l:['標準全部內容、8 台裝置','報表匯出 Excel','含線上收款月費','含 1 台出單機連線','每月修改 4 次、2 小時內回覆']}]
+ .map(p=>`<article class="panel pl ${p.hot?'hot':''}"><span class="tg">${p.t}</span><h3>${p.n}</h3><p class="for">適合：${p.f}</p><p class="pr"><small>NT$</small><b class="en">${p.p}</b></p><p class="mo">每月・${p.m}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'or':'gh'}" href="#contact">免費試用 14 天</a></article>`).join('');
+$('#care').innerHTML=[
+ ['社群代管（FB＋IG）','開辦費 NT$2,000，一次簽 6 個月免收；最少簽 3 個月。廣告費由店家直接付給 Meta。',[['基本曝光','每月 8 篇圖文、8 則限動，每 3 個月到店拍 1 次，月報','NT$3,900／月'],['圖文＋短影音（推薦）','每月 8 篇圖文、4 支 15～30 秒短影音、12 則限動，每月到店拍 1 次，月報','NT$6,900／月'],['全包經營','每月 12 篇圖文、8 支短影音、20 則限動，每天回留言私訊，每月 1 檔活動，廣告代操作，月報＋電話檢討','NT$14,800／月']]],
+ ['Google 商家代管','開辦費 NT$1,500；年付付 11 個月送 1 個月。我們不保證排名、不買評論。',[['基礎顧店','評論 2 個工作天內回覆、差評即時通知、資訊更新、每月 2 則動態 4 張照片','NT$1,500／月'],['標準成長（推薦）','評論 24 小時內回覆、連假前設好時間、每週動態、每月 8 張照片、邀評桌卡 4 張','NT$2,500／月'],['全包安心','評論 12 小時內回覆、每週 2 則動態、每季到店拍照、差評處理建議、桌卡 8 張','NT$4,000／月']]],
+ ['LINE 官方帳號','不綁約，預付 12 個月免開通費。LINE 自己的訊息費由店家付給 LINE。',[['開店包','建立帳號、圖文選單、歡迎優惠券、自動回覆 10 組、集點卡、教學','NT$3,500 一次'],['熟客回購（推薦）','含開店包，每月 2 則活動訊息、1 檔優惠、節日提醒、月報','開通 NT$2,500＋NT$900／月'],['會員集點 Pro','點餐型網站專用：消費自動集點、生日禮、久沒來提醒、每月 4 則訊息','開通 NT$5,000＋NT$1,500／月']]],
+ ['外送平台代管（Uber Eats、foodpanda）','預付 6 個月維護，上架費半價。點餐型網站＋成長維護一起 NT$3,200／月。',[['外送上架','定價試算、套餐設計、照片文案，上架後追蹤一週。2 個平台一起 NT$5,800','NT$3,800 起'],['基本維護','1 個平台，每月修改 4 次內、售完和休息設定、月報','NT$990／月'],['成長維護（推薦）','2 個平台，修改不限次數、每月 1 檔活動、更新菜色、差評回覆代寫','NT$1,990／月'],['到店拍 20 道菜','外送用菜色照片，跟單項拍照同價','NT$3,500']]]]
+ .map(c=>`<div><h4>${c[0]}</h4><div class="tblw"><table class="tbl"><thead><tr><th>方案</th><th class="hide-s">內容</th><th class="r">價格</th></tr></thead><tbody>${c[2].map(r=>`<tr><td><b>${r[0]}</b></td><td class="hide-s">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="cn">${c[1]}</p></div>`).join('');
+const Y='<span class="y">✓ 有</span>',N='<span class="x">－</span>';
+$('#cmp').innerHTML=[['照片菜單、地址、營業時間',Y,Y],['LINE 一鍵聯絡、專屬 QR Code',Y,Y],['預訂自取、外帶點餐',N,Y],['內用掃碼點餐',N,Y],['老闆手機接單、今日售完',N,Y],['每日銷售統計',N,Y],['月費含主機、資料庫、網址、備份','全包','全包'],['建置費','NT$6,800','NT$15,000'],['月費','NT$800','NT$1,500']]
+ .map((r,i)=>`<tr${i>6?' class="em"':''}><td>${r[0]}</td><td class="c">${r[1]}</td><td class="c">${r[2]}</td></tr>`).join('');
+$('#addons').innerHTML=[['Google 地圖商家設定','建立店家資料、照片、營業時間','NT$1,500'],['LINE 開店包','官方帳號、圖文選單、歡迎優惠券、自動回覆 10 組、集點卡、30 分鐘教學','NT$3,500'],['LINE 新訂單通知','新訂單自動通知老闆（點餐型）','NT$3,500'],['優惠活動頁','限時優惠、新品活動頁','NT$2,000／次'],['會員集點 Pro','消費自動集點、生日禮、久沒來提醒、每月 4 則訊息（點餐型）','開通 NT$5,000＋月費 1,500'],['菜單海報設計','A3 海報一款，印刷另計','NT$1,500'],['QR Code 桌立牌','設計＋製作 10 個','NT$1,800'],['菜色拍照','到店拍攝 20 道菜','NT$3,500'],['額外修改','超過每月 2 次免費額度','NT$500／次']]
+ .map(a=>`<tr><td><b>${a[0]}</b><div class="small" style="display:none">${a[1]}</div></td><td class="hide-s">${a[1]}</td><td class="r">${a[2]}</td></tr>`).join('');
+$('#paychips').innerHTML=['信用卡','Apple Pay','Google Pay','LINE Pay','街口支付','全支付','悠遊付','iPASS MONEY','台灣 Pay','ATM 轉帳'].map(x=>`<span>${x}</span>`).join('');
+$('#pay').innerHTML=[['店內掃碼收款','協助申請 QR 收款立牌，到店掃碼付','NT$1,000／種'],['線上付款串接','申請第一家金流＋串接點餐頁','NT$4,500＋月費 300'],['再加串一家金流','已串接後，再多接一家金流公司','NT$2,000'],['出單機（買斷）','Star 出單機，含安裝設定；有用我們的月費方案 NT$8,900','NT$9,900'],['出單機（租用）','同款出單機，至少租 18 個月','NT$490／月'],['平價出單機','我們測試過才賣，含安裝','NT$4,900'],['自備出單機安裝','你已經有相容的出單機','NT$1,500'],['電子發票串接','代辦加值中心申請＋串接（加值中心月費約 99～199 由店家付）','NT$3,500＋月費 300'],['叫號螢幕代購安裝','設備照實際價格','NT$800＋設備'],['開店收款組','1 家線上收款＋1 台出單機（原價 14,400）','NT$12,900'],['全配組','收款＋出單機＋電子發票（原價 17,900）','NT$15,900']]
+ .map(a=>`<tr><td><b>${a[0]}</b></td><td class="hide-s">${a[1]}</td><td class="r">${a[2]}</td></tr>`).join('');
+$('#steps').innerHTML=[['免費諮詢','電話或 LINE 聊聊你的需求'],['需求確認','整理菜單照片和想要的功能'],['報價簽約','確認報價後簽約、付訂金'],['設計初稿','兩款設計，任你挑選'],['修改調整','含 2 次免費修改'],['正式上線','網站上線，附 QR 立牌'],['操作教學','到店手把手教到會'],['長期維護','第一週每天 LINE 關心']]
+ .map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+$('#faqs').innerHTML=[['跟外送平台差在哪？','這是你自己的點餐網頁，只收固定月費，不會每單抽成。'],['做好要多久？','基本型約 7～10 個工作天，點餐型約 14～21 個工作天，包含收菜單、拍照、確認初稿、修改和到店教學。'],['不續約還能用嗎？','停止月費後網站會關閉；網址和資料交給你，也可以補差價改成買斷繼續用。'],['菜單、價錢要改怎麼辦？','傳 LINE 告訴我們，每月 2 次小修改免費，1 個工作天內改好。'],['需要買額外設備嗎？','不用。用你現在的手機或平板就可以接單和管理。'],['客人可以線上付款嗎？','可以加購線上付款，收款帳號用店家自己的名義申請，錢直接進你的帳戶；沒加購的話就是到店付款。'],['客人想取消訂單？','客人打電話或傳 LINE 告知，老闆在手機上按「取消」就好。'],['店裡網路斷了怎麼辦？','點餐頁在雲端，客人照樣可以下單；老闆用手機行動網路就能收單。'],['餐點賣完了怎麼辦？','在手機上設成「今日售完」，客人就點不到，隔天再打開。'],['我完全不懂電腦，可以用嗎？','可以。畫面做得很簡單，上線時會到店一步一步教你和員工。'],['客人習慣用 LINE 叫貨，還需要網站嗎？','可以兩者並用。叫貨系統負責整理和統計，LINE 訂單小幫手開發中，之後能把群組訂單也整理進後台。']]
+ .map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('#urls').textContent='QR code 連到：https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#customer　／　https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#table-5　／　店家後台：https://claude.ai/artifact/JvadEyNZVgUjsPn5cLD4jF#shop　／　https://claude.ai/artifact/VKs21CbLDMTEZ89ScodwTK#waitlist';
+
+/* 聯絡表單 */
+$('#f').addEventListener('submit',e=>{e.preventDefault();const m=$('#msg');
+ const nm=$('#nm').value.trim(),ph=$('#ph').value.trim();m.style.display='block';m.textContent='';
+ if(!nm||!ph){m.textContent='請填寫店名和聯絡電話。';return}
+ const txt=`你好，我是「${nm}」，電話 ${ph}，想詢問：${$('#tp').value}。${$('#nt').value.trim()}`;
+ m.textContent='整理好了，複製後傳到 LINE 0977 158 345：\n\n'+txt+'\n\n';
+ const b=document.createElement('button');b.type='button';b.className='btn or';b.textContent='複製訊息';b.style.minHeight='42px';
+ b.addEventListener('click',()=>{navigator.clipboard?.writeText(txt).then(()=>{b.textContent='已複製'}).catch(()=>{b.textContent='請手動選取複製'})});m.appendChild(b)});
+
+/* ---------- 點餐示範（晨光早午餐） ---------- */
+const BR=$('#brunchHost').attachShadow({mode:'open'});
+BR.appendChild($('#brunchTpl').content.cloneNode(true));
+const B={};
+{
+const MENU=[
+  {id:'egg',cat:'蛋餅・吐司',n:'起司蛋餅',p:45,c:'#ffd76a'},
+  {id:'bacon',cat:'蛋餅・吐司',n:'培根蛋吐司',p:55,c:'#f4b860'},
+  {id:'club',cat:'蛋餅・吐司',n:'總匯三明治',p:75,c:'#f7c97a'},
+  {id:'noodle',cat:'鐵板麵・點心',n:'黑胡椒鐵板麵',p:70,c:'#c98a4b'},
+  {id:'hash',cat:'鐵板麵・點心',n:'薯餅（2片）',p:35,c:'#e8b04a'},
+  {id:'nugget',cat:'鐵板麵・點心',n:'雞塊（6塊）',p:50,c:'#d9963b'},
+  {id:'mtea',cat:'飲料',n:'大杯奶茶',p:35,c:'#c9a27e'},
+  {id:'btea',cat:'飲料',n:'大杯紅茶',p:25,c:'#a8562a'},
+  {id:'soy',cat:'飲料',n:'無糖豆漿',p:25,c:'#efe2c4'}
+];
+const M=Object.fromEntries(MENU.map(m=>[m.id,m]));
+const KEY='apex-brunch-demo-v1';
+const STEP=['unpaid','making','ready','done'];
+const STEPNAME={unpaid:'待付款',making:'製作中',ready:'請取餐',done:'已取餐'};
+const $=id=>BR.getElementById(id);
+const fresh=()=>({seq:5,cart:{egg:1,mtea:1},mine:[],view:null,counter:null,payWay:'cash',cashIn:'',lastCall:null,orders:[
+  {no:'A001',items:{club:1,soy:1},status:'ready',pay:'現金',how:'外帶',t:Date.now()-900000},
+  {no:'A002',items:{noodle:1,hash:1,btea:1},status:'making',pay:'LINE Pay',how:'第 3 桌',t:Date.now()-600000},
+  {no:'A003',items:{bacon:2,mtea:2},status:'making',pay:'現金',how:'外帶',t:Date.now()-420000},
+  {no:'A004',items:{egg:1,btea:1},status:'unpaid',how:'外帶',t:Date.now()-120000}
+]});
+let S,TABLE=0,tab='order';
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!S||!Array.isArray(S.orders))S=fresh();
+if(!S.lastCall){const r=S.orders.filter(o=>o.status==='ready');S.lastCall=r.length?r[r.length-1].no:null}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const find=no=>S.orders.find(o=>o.no===no);
+const sum=items=>Object.entries(items).reduce((a,[k,q])=>a+(M[k]?M[k].p*q:0),0);
+const cnt=items=>Object.values(items).reduce((a,b)=>a+b,0);
+const lines=items=>Object.entries(items).filter(([k])=>M[k]).map(([k,q])=>`<li><span>${esc(M[k].n)} × ${q}</span><span>$${M[k].p*q}</span></li>`).join('');
+let toastT;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)};
+const chime=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.22].forEach((d,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=i?660:880;g.gain.setValueAtTime(.18,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.5);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.55)})}catch(e){}};
+const food=m=>{
+  if(m.cat==='飲料')return `<svg viewBox="0 0 44 44"><path d="M13 9h18l-3 30H16z" fill="${m.c}" stroke="#1f1a14" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="6" width="22" height="5" rx="2" fill="#fff" stroke="#1f1a14" stroke-width="2"/><path d="M24 6l3-5" stroke="#e3462c" stroke-width="3" stroke-linecap="round"/></svg>`;
+  if(m.id==='noodle')return `<svg viewBox="0 0 44 44"><ellipse cx="22" cy="28" rx="19" ry="10" fill="#3b332b"/><path d="M8 26c5-6 9 4 14-2s9 4 14-2" fill="none" stroke="${m.c}" stroke-width="4" stroke-linecap="round"/><path d="M10 30c5-5 9 4 14-1s8 3 12-1" fill="none" stroke="#e3b06a" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="5" fill="#fff" stroke="#1f1a14" stroke-width="1.5"/><circle cx="30" cy="20" r="2.3" fill="#ffc21a"/></svg>`;
+  if(m.cat==='鐵板麵・點心')return `<svg viewBox="0 0 44 44"><rect x="5" y="14" width="22" height="16" rx="7" fill="${m.c}" stroke="#1f1a14" stroke-width="2"/><rect x="17" y="18" width="22" height="16" rx="7" fill="#f2c25e" stroke="#1f1a14" stroke-width="2"/></svg>`;
+  return `<svg viewBox="0 0 44 44"><path d="M6 32c0-14 6-22 16-22s16 8 16 22z" fill="#e8b56a" stroke="#1f1a14" stroke-width="2"/><path d="M10 31c0-11 5-17 12-17s12 6 12 17z" fill="#fff6df"/><circle cx="22" cy="24" r="6" fill="${m.c}"/><rect x="6" y="30" width="32" height="5" rx="2" fill="#e3462c"/></svg>`;
+};
+const qr=no=>{
+  let s=[...no].reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483647||1;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const N=21,cells=[];const fin=(x,y)=>x<7&&y<7||x>=N-7&&y<7||x<7&&y>=N-7;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(fin(x,y))continue;if(r()>.52)cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`)}
+  const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+  return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="示範條碼"><g fill="#1f1a14">${cells.join('')}${f(0,0)}${f(14,0)}${f(0,14)}</g></svg>`;
+};
+const howTxt=o=>o.how?`・${esc(o.how)}`:'';
+function renderOrder(){
+  const cur=S.view&&find(S.view);
+  const area=$('orderArea');
+  if(cur){
+    const i=STEP.indexOf(cur.status);
+    const hot=cur.status==='ready';
+    area.innerHTML=`<div class="ticket"><div class="head"><b>晨光早午餐</b><span>你的取餐編號</span></div>
+      <div class="num">${esc(cur.no)}</div>${cur.how?`<div class="how">${esc(cur.how)}</div>`:''}
+      <div class="body">
+        <div class="state ${hot?'hot':''}">${hot?'餐點好了，請到櫃台取餐！':cur.status==='unpaid'?'請到櫃台報編號或出示條碼付款':cur.status==='making'?'已付款，廚房製作中':'已取餐，謝謝光臨'}</div>
+        <div class="steps">${STEP.map((k,j)=>`<div class="${j<=i?'on':''} ${hot&&j===2?'hot':''}"><i></i>${STEPNAME[k]}</div>`).join('')}</div>
+        ${cur.status==='unpaid'?`<div class="code">${qr(cur.no)}<p>到櫃台給店員掃這個條碼，或直接說「${esc(cur.no)}」。<br>（示範條碼，不是付款碼）</p></div>`:''}
+        <ul class="lines">${lines(cur.items)}</ul>
+        <div class="total"><span>合計</span><span>$${sum(cur.items)}</span></div>
+        ${cur.status==='unpaid'?`<button class="big y" data-go="counter" type="button">換到櫃台試收款 →</button>`:''}
+        ${cur.status==='making'?`<button class="big y" data-go="pickup" type="button">換到廚房按製作完成 →</button>`:''}
+        <button class="big" id="newOrder" type="button">再點一份（換下一位客人）</button>
+      </div></div>
+      ${S.mine.length>1?`<div class="mine">${S.mine.map(n=>{const o=find(n);return o?`<button class="chip" data-mine="${esc(n)}" aria-pressed="${n===S.view}" type="button">${esc(n)}・${STEPNAME[o.status]}</button>`:''}).join('')}</div>`:''}`;
+    $('cartbar').classList.remove('on');
+    return;
+  }
+  let cat='';
+  const menu=MENU.map(m=>{const q=S.cart[m.id]||0;const h=m.cat!==cat?`<p class="cat">${esc(cat=m.cat)}</p>`:'';
+    return h+`<div class="item"><div class="pic">${food(m)}</div><div><b>${esc(m.n)}</b><span class="p">$${m.p}</span></div>
+    <div class="qty">${q?`<button data-dec="${m.id}" aria-label="減少${esc(m.n)}" type="button">−</button><span>${q}</span>`:''}<button class="add" data-inc="${m.id}" aria-label="加入${esc(m.n)}" type="button">+</button></div></div>`}).join('');
+  const n=cnt(S.cart),t=sum(S.cart);
+  area.innerHTML=`<h2>${TABLE?`第 ${TABLE} 桌・掃碼點餐`:'外帶・掃碼點餐'}</h2><p class="sub">${TABLE?'客人掃桌上的 QR Code，桌號自動帶入。':'客人掃門口或櫃台的 QR Code，就會打開這個畫面。'}</p>
+    <div class="grid2"><div class="menu">${menu}</div>
+    <div class="panel sticky" id="cartPanel"><b>購物車</b>${n?`<ul class="lines">${lines(S.cart)}</ul><div class="total"><span>合計</span><span>$${t}</span></div>`:'<p class="empty">還沒有點餐，按 + 加入</p>'}
+    <button class="big y" id="submit" type="button" ${n?'':'disabled'}>送出訂單，拿取餐編號</button>
+    <p class="note">送出後先拿編號，到櫃台再付款。</p></div></div>`;
+  $('cartbarTxt').textContent=n?`${n} 樣・$${t}`:'';
+  $('cartbar').classList.toggle('on',n>0&&tab==='order');
+}
+function renderCounter(){
+  const un=S.orders.filter(o=>o.status==='unpaid');
+  $('unpaidQ').innerHTML=un.length?un.map(o=>`<button class="qn" data-open="${esc(o.no)}" type="button">${esc(o.no)}</button>`).join(''):'<span class="empty" style="padding:0">目前沒有待付款的訂單</span>';
+  const o=S.counter&&find(S.counter);const box=$('counterOrder');
+  if(!o){box.innerHTML='<p class="empty">輸入編號、掃條碼，或點左邊的號碼，訂單會出現在這裡。</p>';return}
+  const t=sum(o.items);
+  if(o.status!=='unpaid'){box.innerHTML=`<h2>${esc(o.no)}</h2><span class="paid">已付款・${esc(o.pay||'')}</span><ul class="lines" style="margin-top:10px">${lines(o.items)}</ul><div class="total"><span>合計</span><span>$${t}</span></div><p class="note">目前狀態：${STEPNAME[o.status]}${howTxt(o)}</p><button class="big y" data-go="pickup" type="button">換到廚房看進度 →</button>`;return}
+  const ci=Number(S.cashIn)||0;
+  box.innerHTML=`<h2>${esc(o.no)}</h2><span class="note">待付款${howTxt(o)}</span><ul class="lines">${lines(o.items)}</ul><div class="total"><span>應收</span><span>$${t}</span></div>
+    <div class="pay">${['cash:現金','linepay:LINE Pay','jko:街口支付'].map(x=>{const[k,l]=x.split(':');return `<button data-way="${k}" aria-pressed="${S.payWay===k}" type="button">${l}</button>`}).join('')}</div>
+    ${S.payWay==='cash'?`<div class="cash"><label for="cashIn">收現</label><input id="cashIn" type="number" inputmode="numeric" min="0" value="${esc(S.cashIn)}" placeholder="${t}"><span class="change">${ci>=t?`找零 $${ci-t}`:ci?`還差 $${t-ci}`:''}</span></div>
+    <div class="queue" style="margin:8px 0 0">${[100,500,1000].filter(v=>v>=t||v===1000).map(v=>`<button class="chip" data-cash="${v}" type="button">收 $${v}</button>`).join('')}</div>`:`<p class="note">請客人用手機付款，店員確認後按下方按鈕。（模擬，沒有真的扣款）</p>`}
+    <button class="big g" id="payBtn" type="button" ${S.payWay==='cash'&&ci&&ci<t?'disabled':''}>收款完成，送廚房</button>`;
+}
+function renderPickup(){
+  const making=S.orders.filter(o=>o.status==='making'),ready=S.orders.filter(o=>o.status==='ready');
+  const now=$('nowNum');
+  if(S.lastCall&&find(S.lastCall)?.status==='ready'){now.className='now';now.textContent=S.lastCall}else if(ready.length){now.className='now';now.textContent=ready[ready.length-1].no}else{now.className='now none';now.textContent='目前沒有待取餐點'}
+  $('readyList').innerHTML=ready.filter(o=>o.no!==now.textContent).map(o=>`<span>${esc(o.no)}</span>`).join('');
+  $('makingLine').textContent=making.length?`製作中：${making.map(o=>o.no).join('、')}`:'';
+  $('kitchen').innerHTML=making.length?making.map(o=>`<div class="kcard"><span class="n">${esc(o.no)}</span><p>${o.how?esc(o.how)+'｜':''}${Object.entries(o.items).filter(([k])=>M[k]).map(([k,q])=>esc(M[k].n)+'×'+q).join('、')}</p><button data-done="${esc(o.no)}" type="button">製作完成</button></div>`).join(''):'<p class="empty">廚房沒有待做的單</p>';
+  $('readyCards').innerHTML=ready.length?ready.map(o=>`<div class="kcard"><span class="n">${esc(o.no)}</span><p>已叫號，客人來拿時按右邊</p><button class="out" data-out="${esc(o.no)}" type="button">已取餐</button></div>`).join(''):'<p class="empty">沒有等待取餐的號碼</p>';
+}
+function badges(){
+  const c=s=>S.orders.filter(o=>o.status===s).length;
+  const set=(id,n)=>{const b=$(id);b.hidden=!n;b.textContent=n};
+  set('b-counter',c('unpaid'));set('b-pickup',c('making'));
+  const mine=S.view&&find(S.view);set('b-order',mine&&mine.status==='ready'?1:0);
+}
+function render(){renderOrder();renderCounter();renderPickup();badges();save()}
+const views=['order','counter','pickup'];
+function show(v){if(!views.includes(v))v='order';tab=v;views.forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('t-'+x).setAttribute('aria-selected',x===v)});if(v!=='order')$('cartbar').classList.remove('on');else renderOrder();window.scrollTo(0,0)}
+function openCounter(no){const o=find(no);if(!o){toast(`找不到 ${no}`);return}S.counter=no;S.cashIn='';render()}
+BR.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.v){show(d.v);return}
+  if(d.go){show(d.go);if(d.go==='counter')$('numIn').value='';return}
+  if(d.inc){S.cart[d.inc]=(S.cart[d.inc]||0)+1;render();return}
+  if(d.dec){S.cart[d.dec]--;if(!S.cart[d.dec])delete S.cart[d.dec];render();return}
+  if(d.mine){S.view=d.mine;render();return}
+  if(d.open){openCounter(d.open);return}
+  if(d.way){S.payWay=d.way;render();return}
+  if(d.cash){S.cashIn=d.cash;render();return}
+  if(d.done){const o=find(d.done);if(!o)return;o.status='ready';S.lastCall=o.no;$('lineMsg').textContent=`晨光早午餐：您的餐點 ${o.no} 已完成，請到櫃台取餐。`;$('lineBox').hidden=false;chime();toast(`叫號 ${o.no}`);render();return}
+  if(d.out){const o=find(d.out);if(!o)return;o.status='done';if(S.lastCall===d.out)S.lastCall=null;toast(`${d.out} 已取餐`);render();return}
+  switch(b.id){
+    case 'submit':{if(!cnt(S.cart))return;const no='A'+String(S.seq++).padStart(3,'0');S.orders.push({no,items:S.cart,status:'unpaid',how:TABLE?`第 ${TABLE} 桌`:'外帶',t:Date.now()});S.orders=S.orders.slice(-40);S.mine.push(no);S.mine=S.mine.slice(-6);S.view=no;S.cart={};render();window.scrollTo(0,0);break}
+    case 'newOrder':S.view=null;render();window.scrollTo(0,0);break;
+    case 'cartbarBtn':$('cartPanel')?.scrollIntoView({behavior:'smooth'});break;
+    case 'findBtn':{const v=$('numIn').value.trim().toUpperCase();if(!v){toast('請先輸入編號');break}openCounter(/^\d+$/.test(v)?'A'+v.padStart(3,'0'):v);break}
+    case 'scanBtn':{const target=(S.view&&find(S.view)?.status==='unpaid')?S.view:S.orders.filter(o=>o.status==='unpaid').pop()?.no;const sc=$('scan');sc.classList.add('on');setTimeout(()=>{sc.classList.remove('on');if(target){$('numIn').value=target;openCounter(target);toast(`掃到 ${target}`)}else toast('沒有待付款的條碼可掃')},1100);break}
+    case 'payBtn':{const o=find(S.counter);if(!o)break;o.status='making';o.pay={cash:'現金',linepay:'LINE Pay',jko:'街口支付'}[S.payWay];toast(`${o.no} 收款完成，已送廚房`);render();break}
+    case 'reset':S=fresh();$('lineBox').hidden=true;$('numIn').value='';render();show('order');toast('已重設示範資料');break;
+  }
+});
+BR.addEventListener('input',e=>{if(e.target.id==='cashIn'){S.cashIn=e.target.value;const pos=e.target.selectionStart;renderCounter();const n=$('cashIn');n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}save()}});
+$('numIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('findBtn').click()});
+window.addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)||S;render()}catch(x){}}});
+B.open=t=>{TABLE=t;const tg=$('tblTag');tg.hidden=!t;tg.textContent=t?`第 ${t} 桌`:'';if(t&&!S.view)S.cart=S.cart||{};render();show('order')};
+}
+const openOrder=t=>B.open(t);
+
+/* ---------- 候位示範 ---------- */
+let Wq=store.get('apexWait',null);if(!Wq||!Wq.list)Wq={seq:40,list:[{no:'B038',n:2,st:'wait'},{no:'B039',n:4,st:'wait'},{no:'B040',n:3,st:'wait'}]};
+let myW=store.get('apexMyWait',null),wSize=2,wPanel='cust';
+const wsave=()=>{store.set('apexWait',Wq);store.set('apexMyWait',myW)};
+function openWait(){renderWait()}
+function renderWait(){const c=$('#wCust'),s=$('#wShop');const waiting=Wq.list.filter(x=>x.st==='wait');const me=myW&&Wq.list.find(x=>x.no===myW);
+ if(me){const ahead=me.st==='wait'?waiting.findIndex(x=>x.no===me.no):0;
+  c.innerHTML=`<div class="wq${me.st==='call'?' called':''}"><div class="big"><small>你的候位號碼</small><b>${me.no}</b><small>${me.n} 位</small></div>
+  <div class="stat"><div>前面還有<b>${me.st==='wait'?ahead:0} 組</b></div><div>預估等候<b>${me.st==='wait'?Math.max(5,ahead*8):0} 分</b></div></div>
+  <div class="box" style="margin-top:10px;text-align:center"><b style="font-size:19px">${me.st==='wait'?'可以先去附近逛逛，快輪到會通知你':me.st==='call'?'輪到你了！請回到店門口入座':'已入座，用餐愉快'}</b></div>
+  <div class="row2"><button class="bigbtn dk" id="wToShop">示範：切到店家叫號</button></div><button class="bigbtn ln" id="wCancel" style="width:100%;margin-top:10px">${me.st==='wait'?'取消候位':'重新抽號'}</button></div>`;
+  $('#wToShop').onclick=()=>setW('shop');$('#wCancel').onclick=()=>{if(me.st==='wait')me.st='cancel';myW=null;wsave();renderWait()}}
+ else{c.innerHTML=`<div class="sheet"><div class="stat" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px"><div class="box" style="margin:0;text-align:center">目前等候<b style="display:block;font:800 28px Archivo,sans-serif">${waiting.length} 組</b></div><div class="box" style="margin:0;text-align:center">預估等候<b style="display:block;font:800 28px Archivo,sans-serif">${Math.max(5,waiting.length*8)} 分</b></div></div>
+  <div class="box"><h3>幾位用餐？</h3><div class="opt" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[1,2,3,4,5,6,7,8].map(n=>`<button data-ws="${n}" class="${wSize===n?'on':''}">${n===8?'8+':n} 位</button>`).join('')}</div></div>
+  <button class="bigbtn" id="wTake" style="width:100%">抽號碼牌</button><p class="hint" style="text-align:center">示範版不需要留電話；正式版可以用 LINE 通知到號。</p></div>`;
+  c.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{wSize=+b.dataset.ws;renderWait()});
+  $('#wTake').onclick=()=>{Wq.seq++;const no='B'+String(Wq.seq).padStart(3,'0');Wq.list.push({no,n:wSize,st:'wait'});myW=no;wsave();renderWait();toast('抽號成功，你是 '+no)}}
+ const cur=Wq.list.filter(x=>x.st==='wait'||x.st==='call');
+ s.innerHTML=`<div class="sheet"><h2>候位名單</h2>${cur.length?cur.map(x=>`<div class="ord"><div class="hd"><b>${x.no}</b><span>${x.n} 位${x.no===myW?'・示範的你':''}</span><span class="badge ${x.st==='call'?'b4':'b1'}">${x.st==='call'?'已叫號':'等候中'}</span></div><div class="act" style="margin-top:10px">${x.st==='wait'?`<button class="bigbtn dk" data-wc="${x.no}">叫號</button>`:`<button class="bigbtn" data-wi="${x.no}">已入座</button>`}<button class="bigbtn ln" data-wx="${x.no}">過號</button></div></div>`).join(''):'<div class="empty2">目前沒有人候位</div>'}
+ <button class="resetb" id="wRst">清除示範資料，重新開始</button></div>`;
+ s.querySelectorAll('[data-wc]').forEach(b=>b.onclick=()=>{Wq.list.find(x=>x.no===b.dataset.wc).st='call';wsave();toast('已叫號 '+b.dataset.wc);renderWait()});
+ s.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{Wq.list.find(x=>x.no===b.dataset.wi).st='seat';wsave();renderWait()});
+ s.querySelectorAll('[data-wx]').forEach(b=>b.onclick=()=>{Wq.list.find(x=>x.no===b.dataset.wx).st='skip';wsave();renderWait()});
+ $('#wRst').onclick=()=>{Wq=null;myW=null;store.set('apexWait',null);store.set('apexMyWait',null);Wq={seq:40,list:[{no:'B038',n:2,st:'wait'},{no:'B039',n:4,st:'wait'},{no:'B040',n:3,st:'wait'}]};wsave();renderWait();toast('已清除示範資料')}}
+function setW(p){wPanel=p;$$('.seg [data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===p));$('#wCust').hidden=p!=='cust';$('#wShop').hidden=p!=='shop';renderWait();scrollTo(0,0)}
+$$('.seg [data-w]').forEach(b=>b.onclick=()=>setW(b.dataset.w));
+addEventListener('storage',e=>{if(e.key==='apexWait'){Wq=store.get('apexWait',Wq)||Wq;renderWait()}});
+
+route();
+}
+</script>
+</body>
+</html>
